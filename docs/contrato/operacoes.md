@@ -854,5 +854,3 @@ A documentação utiliza como referência os seguintes requisitos e necessidades
 | N8 | Acesso às informações do prestador. |
 
 A associação entre operações e requisitos indica a relação funcional identificada durante a análise do sistema. Ela não substitui a definição de critérios de aceitação ou histórias de usuário específicas.
-
-
