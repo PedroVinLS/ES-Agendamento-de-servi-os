@@ -316,24 +316,26 @@ Uma rodada de verificação será considerada concluída quando:
 **Situação conhecida nesta atualização:** os testes automatizados estão implementados e catalogados; não foi realizada uma nova execução completa como parte da edição deste documento. Os resultados históricos de 25/11/2026 foram preservados como histórico. Os roteiros manuais da seção 5 permanecem não executados nesta revisão. A condição de saída, portanto, só pode ser declarada atendida após nova execução e registro das evidências.
 
 ## 11. Registro de execução
+### Execução 2 — Suíte completa aprovada
 
-Preencher este registro a cada rodada relevante, especialmente antes de uma entrega ou integração na `main`.
-
-| Campo | Registro da rodada |
+| Campo | Resultado |
 |---|---|
-| Data e hora | A preencher |
-| Commit/tag (build testada) | A preencher (`git rev-parse --short HEAD`) |
-| Ambiente e versão do Node.js | A preencher |
-| Banco utilizado | `sistema_servicos_test` / confirmar |
-| Executor | A preencher |
-| Comando executado | A preencher |
-| Testes planejados / reportados | A preencher |
-| Aprovados | A preencher |
-| Falharam | A preencher |
-| Bloqueados | A preencher |
-| Não executados/ignorados | A preencher, com justificativa |
-| Defeitos encontrados e gravidade | A preencher |
-| Link da execução do GitHub Actions ou evidência local | A preencher |
+| Data | 29/11/2026 às 00:58 |
+| Branch | `/testes-integração-` |
+| Commit | `18fefd1` |
+| Sistema operacional | CachyOS |
+| Node.js | `v26.13.1` |
+| npm | `12.2.3` |
+| Banco | `sistema_servicos_test` |
+| Executor | `Kauê`|
+| Comando | `env ENV_FILE=.env.test npm test` |
+| Testes reportados | 63 |
+| Aprovados | 63 |
+| Falharam | 0 |
+| Bloqueados | 0 |
+| Ignorados | 0 |
+
+**Resultado:** execução concluída com sucesso. Os testes unitários, de integração HTTP e de integração com MariaDB foram aprovados.
 
 ## 12. Referências
 
