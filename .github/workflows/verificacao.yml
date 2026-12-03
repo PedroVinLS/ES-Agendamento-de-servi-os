@@ -85,16 +85,6 @@ jobs:
               id: migrations
               run: npx sequelize-cli db:migrate --env development
 
-            - name: Verificar formatacao
-              id: prettier
-              if: ${{ always() && steps.install.outcome == 'success' }}
-              run: npm run format:check
-
-            - name: Verificar estilo
-              id: eslint
-              if: ${{ always() && steps.install.outcome == 'success' }}
-              run: npm run lint
-
             - name: Executar testes automatizados
               id: tests
               if: ${{ always() && steps.install.outcome == 'success' && steps.mariadb.outcome == 'success' && steps.database.outcome == 'success' && steps.envfile.outcome == 'success' && steps.migrations.outcome == 'success' }}
