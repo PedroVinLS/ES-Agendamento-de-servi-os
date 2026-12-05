@@ -54,7 +54,7 @@ Os testes automatizados seguem a estrutura de preparar a situação e os dados, 
 
 As variáveis de ambiente usadas pela configuração incluem `DB_NAME`, `DB_USER`, `DB_PASS_DEV`, `DB_HOST_DEV`, `DB_PORT` e `DB_DIALECT`. O segredo JWT também deve ser exclusivo para testes. **Não coloque senhas ou segredos neste documento, em commits ou em evidências públicas.**
 
-O arquivo `config/config.js` carrega o arquivo indicado por `ENV_FILE` e exporta a configuração `development`. O arquivo `.sequelizerc` aponta o Sequelize CLI para `config/config.js`. Por isso, no workflow, `--env development` seleciona o bloco de configuração, enquanto `ENV_FILE=.env.test` faz esse bloco receber os valores do ambiente de testes. O nome `development` é o nome do bloco de configuração do CLI; não significa que o banco de desenvolvimento deva ser usado.
+O arquivo `config/config.js` carrega o arquivo indicado por `ENV_FILE` e exporta a configuração `development`. O arquivo `src/API/.sequelizerc` aponta o Sequelize CLI para essa configuração. Por isso, no workflow, `--env development` seleciona o bloco de configuração, enquanto `ENV_FILE=.env.test` faz esse bloco receber os valores do ambiente de testes. O nome `development` é o nome do bloco de configuração do CLI; não significa que o banco de desenvolvimento deva ser usado.
 
 **Regra de segurança:** os testes de integração com banco devem apontar somente para `sistema_servicos_test`. Nunca configure `.env.test` com o banco de desenvolvimento ou de produção.
 
@@ -231,7 +231,7 @@ Essas omissões são limites conhecidos da estratégia, não evidência de que o
 
 ## 7. Comandos de execução
 
-Execute os comandos na raiz do repositório.
+Os comandos npm e Sequelize abaixo devem ser executados dentro de `src/API/`. O arquivo `.env.test` também deve ficar nessa pasta. Para configurar o ambiente local, copie o modelo da raiz com `cp ../../.env.example .env` e preencha os valores apropriados; não use credenciais de produção.
 
 | Objetivo | Comando |
 |---|---|
@@ -244,9 +244,9 @@ Execute os comandos na raiz do repositório.
 | Verificar formatação com Prettier | `npm run format:check` |
 | Aplicar migrations localmente ao banco de teste, depois de configurar `.env.test` e iniciar o MariaDB | `env ENV_FILE=.env.test npx sequelize-cli db:migrate --env development` |
 
-**Atenção ao comando `npm run test:integration`:** o script definido em `package.json` executa somente `tests/database.integration.test.js`. Ele não executa `tests/database.constraints.integration.test.js`. Para executar os dois grupos de integração e os demais testes, utilize a suíte completa com `env ENV_FILE=.env.test npm test`.
+**Atenção ao comando `npm run test:integration`:** o script definido em `src/API/package.json` executa somente `tests/database.integration.test.js`. Ele não executa `tests/database.constraints.integration.test.js`. Para executar os dois grupos de integração e os demais testes, utilize a suíte completa com `env ENV_FILE=.env.test npm test`.
 
-Os testes de banco verificam se estão conectados ao banco de teste e são ignorados quando `ENV_FILE` não aponta para `.env.test`. Antes de executar localmente, confirme que o arquivo `.env.test` existe, contém configurações de teste válidas e aponta exclusivamente para `sistema_servicos_test`. Não publique seu conteúdo.
+Os testes de banco verificam se estão conectados ao banco de teste e são ignorados quando `ENV_FILE` não aponta para `.env.test`. Antes de executar localmente, confirme que `src/API/.env.test` existe, contém configurações de teste válidas e aponta exclusivamente para `sistema_servicos_test`. Não publique seu conteúdo.
 
 ## 8. Integração contínua — GitHub Actions
 
@@ -261,15 +261,15 @@ Um push diretamente para `docs/testes-capitulos-11-12` não está listado no gat
 
 ### 8.2 Ambiente e etapas
 
-O job `testes` executa em `ubuntu-24.04`, com limite de 20 minutos e variável global `ENV_FILE=.env.test`. As etapas, conforme o arquivo versionado, são:
+O job `testes` executa em `ubuntu-24.04`, com limite de 20 minutos e variável global `ENV_FILE=.env.test`. As etapas npm e Sequelize usam `src/API/` como diretório de trabalho; o arquivo de ambiente de teste também é criado nessa pasta.
 
 1. Baixar o código com `actions/checkout@v7`.
 2. Configurar Node.js 26 com `actions/setup-node@v7` e cache npm.
-3. Instalar dependências com `npm ci`.
+3. Instalar dependências com `npm ci` em `src/API/`.
 4. Instalar e iniciar MariaDB, aguardando o serviço responder.
 5. Criar o banco `sistema_servicos_test` e o usuário exclusivo `sistema_test`.
-6. Criar `.env.test` no ambiente efêmero do workflow com configurações e segredo exclusivos de CI.
-7. Executar as migrations com `npx sequelize-cli db:migrate --env development`.
+6. Criar `src/API/.env.test` no ambiente efêmero do workflow com configurações e segredo exclusivos de CI.
+7. Executar as migrations com `npx sequelize-cli db:migrate --env development` em `src/API/`.
 8. Verificar formatação com `npm run format:check`.
 9. Verificar estilo com `npm run lint`.
 10. Executar a suíte com `npm test`, desde que as etapas necessárias de instalação, banco, ambiente e migrations tenham sido concluídas com sucesso.
@@ -299,7 +299,7 @@ O mesmo documento registrou os seguintes indicadores de cobertura naquela execu�
 
 Entre os arquivos que apareciam com menor cobertura nesse relatório estavam `usuarioController.js` (18,18%), `clienteController.js` (19,59%), `agendaController.js` (20,73%) e `servicoValidator.js` (32,84%). Esses percentuais são um retrato daquela execução, não uma medição desta revisão.
 
-Não há limite mínimo de cobertura configurado nos scripts apresentados do `package.json`, nem uma etapa específica de cobertura no workflow `verificacao.yml`. A cobertura deve ser usada para localizar código não exercitado e orientar novos casos; um percentual alto, isoladamente, não demonstra que as expectativas dos testes estejam corretas.
+Não há limite mínimo de cobertura configurado nos scripts de `src/API/package.json`, nem uma etapa específica de cobertura no workflow `verificacao.yml`. A cobertura deve ser usada para localizar código não exercitado e orientar novos casos; um percentual alto, isoladamente, não demonstra que as expectativas dos testes estejam corretas.
 
 ## 10. Critérios de saída
 
@@ -341,4 +341,4 @@ Uma rodada de verificação será considerada concluída quando:
 
 - UFT — Engenharia de Software, **Capítulo 11: Verificação e validação**: <https://jacksongomesbr.github.io/uft-cc-es/chapters/11-verificacao-e-validacao.html>.
 - UFT — Engenharia de Software, **Capítulo 12: Testes automatizados e integração contínua**: <https://jacksongomesbr.github.io/uft-cc-es/chapters/12-testes-automatizados-e-integracao-continua.html>.
-- Configuração e evidências específicas do projeto: `package.json`, `.github/workflows/verificacao.yml`, `.sequelizerc`, `config/config.js`, `config/database.js` e arquivos da pasta `tests/`.
+- Configuração e evidências específicas do projeto: `src/API/package.json`, `.github/workflows/verificacao.yml`, `src/API/.sequelizerc`, `src/API/config/config.js`, `src/API/config/database.js` e arquivos da pasta `src/API/tests/`.

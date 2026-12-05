@@ -3,11 +3,11 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-COPY package.json package-lock.json ./
+COPY src/API/package.json src/API/package-lock.json ./
 
 RUN npm ci
 
-COPY . .
+COPY src/API/ ./
 
 ENV NODE_ENV=production
 ENV PORT=3000

@@ -33,9 +33,19 @@ Frontend: HTML, CSS, JavaScript
 Banco de Dados: MySQL
 Versionamento: Git e GitHub
 
+## Execução local
+
+Copie `.env.example` para `src/API/.env` e preencha as credenciais locais. Para iniciar os serviços com Docker Compose, execute na raiz:
+
+```sh
+docker compose --env-file src/API/.env -f infra/compose.yaml up --build
+```
+
+Para instalar as dependências ou executar os comandos de desenvolvimento da API, entre em `src/API/` antes de usar npm. Os comandos e os passos para configurar o banco de testes estão em [docs/TESTES.md](docs/TESTES.md).
+
 ## 🤝 Contribuição
 
-As diretrizes de contribuição estão descritas no arquivo CONTRIBUTING.md.
+As diretrizes de contribuição estão descritas em [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
 
 ## 📌 Observações
 

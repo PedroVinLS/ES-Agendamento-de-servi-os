@@ -26,15 +26,19 @@ jobs:
               with:
                   node-version: '26'
                   cache: npm
+                  cache-dependency-path: src/API/package-lock.json
 
             - name: Instalar dependencias
               id: install
               run: npm ci
+              working-directory: src/API
 
             - name: Verificar formatacao
               if: ${{ always() && steps.install.outcome == 'success' }}
               run: npm run format:check
+              working-directory: src/API
 
             - name: Verificar estilo
               if: ${{ always() && steps.install.outcome == 'success' }}
               run: npm run lint
+              working-directory: src/API

@@ -30,10 +30,12 @@ jobs:
               with:
                   node-version: '26'
                   cache: npm
+                  cache-dependency-path: src/API/package-lock.json
 
             - name: Instalar dependencias
               id: install
               run: npm ci
+              working-directory: src/API
 
             - name: Instalar e iniciar MariaDB
               id: mariadb
@@ -80,12 +82,15 @@ jobs:
                   PORT=3001
                   JWT_SECRET=segredo-exclusivo-para-testes-com-mais-de-32-caracteres
                   EOF
+              working-directory: src/API
 
             - name: Executar migrations
               id: migrations
               run: npx sequelize-cli db:migrate --env development
+              working-directory: src/API
 
             - name: Executar testes automatizados
               id: tests
               if: ${{ always() && steps.install.outcome == 'success' && steps.mariadb.outcome == 'success' && steps.database.outcome == 'success' && steps.envfile.outcome == 'success' && steps.migrations.outcome == 'success' }}
               run: npm test
+              working-directory: src/API

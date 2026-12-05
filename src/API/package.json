@@ -7,9 +7,9 @@
     "test": "node --test",
     "start": "node server.js",
     "dev": "nodemon server.js",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "lint": "cd ../.. && eslint --config src/API/eslint.config.js src/API src/frontend/js",
+    "format": "prettier --config .prettierrc.json --ignore-path .prettierignore --write ../..",
+    "format:check": "prettier --config .prettierrc.json --ignore-path .prettierignore --check ../..",
     "test:integration": "ENV_FILE=.env.test node --test tests/database.integration.test.js"
   },
   "keywords": [],
