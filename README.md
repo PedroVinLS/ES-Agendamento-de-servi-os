@@ -77,71 +77,32 @@ Para instalar as dependências ou executar os comandos de desenvolvimento da API
 ## 🗂️ Organização dos arquivos 
 ES-Agendamento-de-servicos/
 │
-├── .github/
-│   └── workflows/
-│       ├── cd.yml
-│       ├── qualidade.yml
-│       └── verificacao.yml
-│
-├── docs/
-│   ├── apresentacoes/
-│   ├── contrato/
-│   │   ├── exemplos/
-│   │   │   ├── agenda/
-│   │   │   ├── autenticacao/
-│   │   │   ├── cliente/
-│   │   │   ├── prestador/
-│   │   │   ├── servico/
-│   │   │   └── usuario/
-│   │   └── operacoes.md
-│   │
-│   ├── diagrams/
-│   │   ├── Wireframe/
-│   │   ├── prototipos-finais/
-│   │   └── prototypes/
-│   │
-│   ├── ARQUITETURA.md
-│   ├── CONTRIBUTING.md
-│   ├── DESCOBERTA.md
-│   ├── ITERACOES.md
-│   ├── PROCESSO.md
-│   ├── PROJETO.md
-│   ├── PROMPTS.md
-│   ├── REQUISITOS.md
-│   └── TESTES.md
-│
-├── infra/
-│   ├── Dockerfile
-│   ├── Dockerfile.dockerignore
-│   ├── compose.yaml
-│   └── nginx.conf
+├── controllers/
+├── middlewares/
+├── migrations/
+├── models/
+├── routes/
+├── validators/
 │
 ├── src/
-│   ├── API/
-│   │   ├── config/
-│   │   ├── controllers/
-│   │   ├── middlewares/
-│   │   ├── migrations/
-│   │   ├── models/
-│   │   ├── routes/
-│   │   ├── tests/
-│   │   ├── validators/
-│   │   ├── app.js
-│   │   ├── server.js
-│   │   ├── setup-db.js
-│   │   ├── package.json
-│   │   └── package-lock.json
-│   │
 │   └── frontend/
-│       ├── css/
 │       ├── html/
+│       ├── css/
 │       └── js/
 │
-├── .env.example
-├── .gitignore
-├── index.html
-├── LICENSE.md
-└── README.md
+├── tests/
+│
+├── docs/
+│   ├── ARQUITETURA.md
+│   ├── PROJETO.md
+│   ├── REQUISITOS.md
+│   ├── PROCESSO.md
+│   └── contrato/
+│
+├── README.md
+├── TESTES.md
+├── package.json
+└── compose.yaml
 ## 🤝 Contribuição
 
 As diretrizes de contribuição estão descritas em [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
