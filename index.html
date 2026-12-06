@@ -3,11 +3,81 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<meta http-equiv="refresh" content="0; url=src/frontend/html/autenticacao.html">
-	<title>Redirecionando...</title>
+	<meta name="theme-color" content="#DFEFE9">
+	<meta http-equiv="refresh" content="1; url=src/frontend/html/autenticacao.html">
+	<title>Agendamento de Serviços</title>
+	<style>
+		:root {
+			color-scheme: light;
+			--page-bg: #DFEFE9;
+			--title-bg: #CFE1DB;
+			--teal: #245A50;
+			--button: #168875;
+		}
+
+		* {
+			box-sizing: border-box;
+		}
+
+		html,
+		body {
+			width: 100%;
+			min-width: 320px;
+			min-height: 100%;
+			margin: 0;
+		}
+
+		body {
+			min-height: 100vh;
+			min-height: 100svh;
+			display: grid;
+			place-items: center;
+			background: var(--page-bg);
+		}
+
+		.loader-frame {
+			width: 92px;
+			aspect-ratio: 1;
+			display: grid;
+			place-items: center;
+			border-radius: 50%;
+			background: var(--title-bg);
+			animation: appear 280ms ease-out both;
+		}
+
+		.loader {
+			width: 44px;
+			aspect-ratio: 1;
+			border: 4px solid rgb(36 90 80 / 18%);
+			border-top-color: var(--button);
+			border-right-color: var(--teal);
+			border-radius: 50%;
+			animation: rotate 700ms linear infinite;
+		}
+
+		@keyframes rotate {
+			to { transform: rotate(360deg); }
+		}
+
+		@keyframes appear {
+			from { opacity: 0; transform: scale(.88); }
+			to { opacity: 1; transform: scale(1); }
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			.loader-frame { animation: none; }
+			.loader { animation-duration: 1.8s; }
+		}
+	</style>
 </head>
 <body>
-	<p>Redirecionando para a tela de autenticação...</p>
-	<p><a href="src/frontend/html/autenticacao.html">Acessar a tela de autenticação</a></p>
+	<main class="loader-frame" role="status" aria-label="Carregando">
+		<div class="loader" aria-hidden="true"></div>
+	</main>
+	<script>
+		window.setTimeout(() => {
+			window.location.replace('src/frontend/html/autenticacao.html');
+		}, 850);
+	</script>
 </body>
 </html>
