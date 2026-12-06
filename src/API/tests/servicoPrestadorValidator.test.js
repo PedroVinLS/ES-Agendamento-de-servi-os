@@ -1,17 +1,14 @@
-
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
-const {
-    validarServicoPrestador
-} = require('../validators/servicoPrestadorValidator');
+const { validarServicoPrestador } = require('../validators/servicoPrestadorValidator');
 
 function dadosValidos() {
     return {
         servicoPrestado: 'Corte masculino',
-        preco: 25.50
+        preco: 25.5,
     };
 }
 
@@ -25,7 +22,7 @@ test('Aceita cadastro com dados válidos', () => {
 test('Aceita preço mínimo de R$ 0,01', () => {
     const resultado = validarServicoPrestador({
         ...dadosValidos(),
-        preco: 0.01
+        preco: 0.01,
     });
 
     assert.equal(resultado.valido, true);
@@ -34,7 +31,7 @@ test('Aceita preço mínimo de R$ 0,01', () => {
 test('Recusa nome vazio', () => {
     const resultado = validarServicoPrestador({
         ...dadosValidos(),
-        servicoPrestado: ''
+        servicoPrestado: '',
     });
 
     assert.equal(resultado.valido, false);
@@ -43,7 +40,7 @@ test('Recusa nome vazio', () => {
 test('Recusa nome com mais de 150 caracteres', () => {
     const resultado = validarServicoPrestador({
         ...dadosValidos(),
-        servicoPrestado: 'A'.repeat(151)
+        servicoPrestado: 'A'.repeat(151),
     });
 
     assert.equal(resultado.valido, false);
@@ -52,7 +49,7 @@ test('Recusa nome com mais de 150 caracteres', () => {
 test('Recusa preço igual a zero', () => {
     const resultado = validarServicoPrestador({
         ...dadosValidos(),
-        preco: 0
+        preco: 0,
     });
 
     assert.equal(resultado.valido, false);
@@ -61,7 +58,7 @@ test('Recusa preço igual a zero', () => {
 test('Recusa preço negativo', () => {
     const resultado = validarServicoPrestador({
         ...dadosValidos(),
-        preco: -10
+        preco: -10,
     });
 
     assert.equal(resultado.valido, false);
@@ -70,7 +67,7 @@ test('Recusa preço negativo', () => {
 test('Recusa preço com mais de duas casas decimais', () => {
     const resultado = validarServicoPrestador({
         ...dadosValidos(),
-        preco: 25.555
+        preco: 25.555,
     });
 
     assert.equal(resultado.valido, false);
@@ -79,7 +76,7 @@ test('Recusa preço com mais de duas casas decimais', () => {
 test('Recusa preço acima do limite do banco', () => {
     const resultado = validarServicoPrestador({
         ...dadosValidos(),
-        preco: 100000000
+        preco: 100000000,
     });
 
     assert.equal(resultado.valido, false);

@@ -1,4 +1,3 @@
-
 'use strict';
 
 const test = require('node:test');
@@ -7,21 +6,16 @@ const { Op } = require('sequelize');
 
 const controller = require('../controllers/servicoController');
 
-const {
-    Servico,
-    Agenda,
-    Cliente,
-    Prestador
-} = require('../models');
+const { Servico, Agenda, Cliente, Prestador } = require('../models');
 
 const CLIENTE = {
     id_usuario: 1,
-    cpf: '12345678901'
+    cpf: '12345678901',
 };
 
 const PRESTADOR = {
     id_usuario: 2,
-    cnpj: '12345678000190'
+    cnpj: '12345678000190',
 };
 
 function criarResposta() {
@@ -37,21 +31,17 @@ function criarResposta() {
         json(dados) {
             this.dados = dados;
             return this;
-        }
+        },
     };
 }
 
-function criarRequisicao({
-    usuarioId = 1,
-    params = {},
-    body = {}
-} = {}) {
+function criarRequisicao({ usuarioId = 1, params = {}, body = {} } = {}) {
     return {
         usuarioAutenticado: {
-            id: usuarioId
+            id: usuarioId,
         },
         params,
-        body
+        body,
     };
 }
 
@@ -59,7 +49,7 @@ function dadosValidos() {
     return {
         id_prestador: PRESTADOR.cnpj,
         id_agenda: 1,
-        descricao: 'Corte masculino'
+        descricao: 'Corte masculino',
     };
 }
 
@@ -68,9 +58,7 @@ function dadosValidos() {
  */
 function configurarPerfilCliente(t) {
     t.mock.method(Cliente, 'findOne', async ({ where }) => {
-        return where.id_usuario === CLIENTE.id_usuario
-            ? CLIENTE
-            : null;
+        return where.id_usuario === CLIENTE.id_usuario ? CLIENTE : null;
     });
 
     t.mock.method(Prestador, 'findOne', async () => null);
@@ -83,9 +71,7 @@ function configurarPerfilPrestador(t) {
     t.mock.method(Cliente, 'findOne', async () => null);
 
     t.mock.method(Prestador, 'findOne', async ({ where }) => {
-        return where.id_usuario === PRESTADOR.id_usuario
-            ? PRESTADOR
-            : null;
+        return where.id_usuario === PRESTADOR.id_usuario ? PRESTADOR : null;
     });
 }
 
@@ -100,7 +86,7 @@ function criarAgenda(t, horario = new Date('2026-12-01T14:00:00Z')) {
         update: t.mock.fn(async function (dados) {
             Object.assign(this, dados);
             return this;
-        })
+        }),
     };
 
     t.mock.method(Agenda, 'findByPk', async () => agenda);
@@ -123,18 +109,11 @@ test('Recusa horário ocupado pelo prestador', async (t) => {
         return null;
     });
 
-    const criar = t.mock.method(
-        Servico,
-        'create',
-        async () => ({ id: 1 })
-    );
+    const criar = t.mock.method(Servico, 'create', async () => ({ id: 1 }));
 
     const res = criarResposta();
 
-    await controller.create(
-        criarRequisicao({ body: dadosValidos() }),
-        res
-    );
+    await controller.create(criarRequisicao({ body: dadosValidos() }), res);
 
     assert.equal(res.statusCode, 409);
     assert.equal(criar.mock.callCount(), 0);
@@ -155,18 +134,11 @@ test('Recusa horário ocupado pelo cliente', async (t) => {
         return null;
     });
 
-    const criar = t.mock.method(
-        Servico,
-        'create',
-        async () => ({ id: 1 })
-    );
+    const criar = t.mock.method(Servico, 'create', async () => ({ id: 1 }));
 
     const res = criarResposta();
 
-    await controller.create(
-        criarRequisicao({ body: dadosValidos() }),
-        res
-    );
+    await controller.create(criarRequisicao({ body: dadosValidos() }), res);
 
     assert.equal(res.statusCode, 409);
     assert.equal(criar.mock.callCount(), 0);
@@ -181,21 +153,14 @@ test('Registra atendimento quando o horário está livre', async (t) => {
 
     t.mock.method(Servico, 'findOne', async () => null);
 
-    const criar = t.mock.method(
-        Servico,
-        'create',
-        async (entrada) => ({
-            id: 20,
-            ...entrada
-        })
-    );
+    const criar = t.mock.method(Servico, 'create', async (entrada) => ({
+        id: 20,
+        ...entrada,
+    }));
 
     const res = criarResposta();
 
-    await controller.create(
-        criarRequisicao({ body: dadosValidos() }),
-        res
-    );
+    await controller.create(criarRequisicao({ body: dadosValidos() }), res);
 
     assert.equal(res.statusCode, 201);
     assert.equal(criar.mock.callCount(), 1);
@@ -206,7 +171,7 @@ test('Registra atendimento quando o horário está livre', async (t) => {
         id_cliente: CLIENTE.cpf,
         id_prestador: PRESTADOR.cnpj,
         id_agenda: 1,
-        descricao: 'Corte masculino'
+        descricao: 'Corte masculino',
     });
 
     assert.equal(res.dados.id, 20);
@@ -219,24 +184,13 @@ test('Retorna 404 quando a agenda não existe', async (t) => {
 
     t.mock.method(Agenda, 'findByPk', async () => null);
 
-    const buscarServico = t.mock.method(
-        Servico,
-        'findOne',
-        async () => null
-    );
+    const buscarServico = t.mock.method(Servico, 'findOne', async () => null);
 
-    const criar = t.mock.method(
-        Servico,
-        'create',
-        async () => ({ id: 1 })
-    );
+    const criar = t.mock.method(Servico, 'create', async () => ({ id: 1 }));
 
     const res = criarResposta();
 
-    await controller.create(
-        criarRequisicao({ body: dadosValidos() }),
-        res
-    );
+    await controller.create(criarRequisicao({ body: dadosValidos() }), res);
 
     assert.equal(res.statusCode, 404);
     assert.equal(buscarServico.mock.callCount(), 0);
@@ -250,23 +204,19 @@ test('Retorna 404 ao atualizar serviço com agenda inexistente', async (t) => {
         id: 20,
         id_agenda: 1,
         id_prestador: PRESTADOR.cnpj,
-        id_cliente: CLIENTE.cpf
+        id_cliente: CLIENTE.cpf,
     };
 
     t.mock.method(Servico, 'findByPk', async () => servico);
 
-    const buscarAgenda = t.mock.method(
-        Agenda,
-        'findByPk',
-        async () => null
-    );
+    const buscarAgenda = t.mock.method(Agenda, 'findByPk', async () => null);
 
     const res = criarResposta();
 
     await controller.update(
         criarRequisicao({
             params: { id: 20 },
-            body: { horario: '2026-12-02T14:00:00Z' }
+            body: { horario: '2026-12-02T14:00:00Z' },
         }),
         res
     );
@@ -282,7 +232,7 @@ test('Recusa atualização quando o prestador já possui atendimento no horário
         id: 20,
         id_agenda: 1,
         id_prestador: PRESTADOR.cnpj,
-        id_cliente: CLIENTE.cpf
+        id_cliente: CLIENTE.cpf,
     };
 
     const agenda = criarAgenda(t);
@@ -302,7 +252,7 @@ test('Recusa atualização quando o prestador já possui atendimento no horário
     await controller.update(
         criarRequisicao({
             params: { id: 20 },
-            body: { horario: '2026-12-02T14:00:00Z' }
+            body: { horario: '2026-12-02T14:00:00Z' },
         }),
         res
     );
@@ -318,7 +268,7 @@ test('Recusa atualização quando o cliente já possui atendimento no horário',
         id: 20,
         id_agenda: 1,
         id_prestador: PRESTADOR.cnpj,
-        id_cliente: CLIENTE.cpf
+        id_cliente: CLIENTE.cpf,
     };
 
     const agenda = criarAgenda(t);
@@ -338,7 +288,7 @@ test('Recusa atualização quando o cliente já possui atendimento no horário',
     await controller.update(
         criarRequisicao({
             params: { id: 20 },
-            body: { horario: '2026-12-02T14:00:00Z' }
+            body: { horario: '2026-12-02T14:00:00Z' },
         }),
         res
     );
@@ -354,7 +304,7 @@ test('Permite atualizar somente o endereço do atendimento', async (t) => {
         id: 20,
         id_agenda: 1,
         id_prestador: PRESTADOR.cnpj,
-        id_cliente: CLIENTE.cpf
+        id_cliente: CLIENTE.cpf,
     };
 
     const agenda = criarAgenda(t);
@@ -366,7 +316,7 @@ test('Permite atualizar somente o endereço do atendimento', async (t) => {
     await controller.update(
         criarRequisicao({
             params: { id: 20 },
-            body: { local: 'Novo endereço, 123' }
+            body: { local: 'Novo endereço, 123' },
         }),
         res
     );
@@ -374,10 +324,7 @@ test('Permite atualizar somente o endereço do atendimento', async (t) => {
     assert.equal(res.statusCode, 200);
     assert.equal(agenda.update.mock.callCount(), 1);
 
-    assert.equal(
-        agenda.update.mock.calls[0].arguments[0].local,
-        'Novo endereço, 123'
-    );
+    assert.equal(agenda.update.mock.calls[0].arguments[0].local, 'Novo endereço, 123');
 });
 
 test('Permite agendamentos no mesmo horário quando não há conflito para o cliente e o prestador autenticados', async (t) => {
@@ -394,41 +341,28 @@ test('Permite agendamentos no mesmo horário quando não há conflito para o cli
         return null;
     });
 
-    const criar = t.mock.method(
-        Servico,
-        'create',
-        async (entrada) => ({
-            id: 21,
-            ...entrada
-        })
-    );
+    const criar = t.mock.method(Servico, 'create', async (entrada) => ({
+        id: 21,
+        ...entrada,
+    }));
 
     const dados = {
         ...dadosValidos(),
 
         // Estes dados não devem substituir os dados do cadastro.
-        id_cliente: '98765432100'
+        id_cliente: '98765432100',
     };
 
     const res = criarResposta();
 
-    await controller.create(
-        criarRequisicao({ body: dados }),
-        res
-    );
+    await controller.create(criarRequisicao({ body: dados }), res);
 
     assert.equal(res.statusCode, 201);
     assert.equal(criar.mock.callCount(), 1);
 
-    assert.equal(
-        consultas[0].where.id_prestador,
-        PRESTADOR.cnpj
-    );
+    assert.equal(consultas[0].where.id_prestador, PRESTADOR.cnpj);
 
-    assert.equal(
-        consultas[1].where.id_cliente,
-        CLIENTE.cpf
-    );
+    assert.equal(consultas[1].where.id_cliente, CLIENTE.cpf);
 
     const dadosCriados = criar.mock.calls[0].arguments[0];
 
@@ -444,7 +378,7 @@ test('Permite atualizar o horário quando não existe outro conflito e exclui o 
         id: 20,
         id_agenda: 1,
         id_prestador: PRESTADOR.cnpj,
-        id_cliente: CLIENTE.cpf
+        id_cliente: CLIENTE.cpf,
     };
 
     const agenda = criarAgenda(t);
@@ -464,7 +398,7 @@ test('Permite atualizar o horário quando não existe outro conflito e exclui o 
     await controller.update(
         criarRequisicao({
             params: { id: 20 },
-            body: { horario: novoHorario }
+            body: { horario: novoHorario },
         }),
         res
     );
@@ -472,44 +406,26 @@ test('Permite atualizar o horário quando não existe outro conflito e exclui o 
     assert.equal(res.statusCode, 200);
     assert.equal(agenda.update.mock.callCount(), 1);
 
-    assert.equal(
-        agenda.update.mock.calls[0].arguments[0].horario,
-        novoHorario
-    );
+    assert.equal(agenda.update.mock.calls[0].arguments[0].horario, novoHorario);
 
-    assert.equal(
-        consultas[0].where.id[Op.ne],
-        servico.id
-    );
+    assert.equal(consultas[0].where.id[Op.ne], servico.id);
 
-    assert.equal(
-        consultas[1].where.id[Op.ne],
-        servico.id
-    );
+    assert.equal(consultas[1].where.id[Op.ne], servico.id);
 });
-
 
 test('Impede que prestador crie agendamento', async (t) => {
     configurarPerfilPrestador(t);
 
-    const buscarPrestador = t.mock.method(
-        Prestador,
-        'findByPk',
-        async () => PRESTADOR
-    );
+    const buscarPrestador = t.mock.method(Prestador, 'findByPk', async () => PRESTADOR);
 
-    const criar = t.mock.method(
-        Servico,
-        'create',
-        async () => ({ id: 1 })
-    );
+    const criar = t.mock.method(Servico, 'create', async () => ({ id: 1 }));
 
     const res = criarResposta();
 
     await controller.create(
         criarRequisicao({
             usuarioId: PRESTADOR.id_usuario,
-            body: dadosValidos()
+            body: dadosValidos(),
         }),
         res
     );
@@ -525,20 +441,16 @@ test('Impede cliente de consultar serviço de outro cliente', async (t) => {
     const servico = {
         id: 30,
         id_cliente: '99999999999',
-        id_prestador: PRESTADOR.cnpj
+        id_prestador: PRESTADOR.cnpj,
     };
 
-    const buscar = t.mock.method(
-        Servico,
-        'findByPk',
-        async () => servico
-    );
+    const buscar = t.mock.method(Servico, 'findByPk', async () => servico);
 
     const res = criarResposta();
 
     await controller.show(
         criarRequisicao({
-            params: { id: 30 }
+            params: { id: 30 },
         }),
         res
     );
@@ -553,21 +465,17 @@ test('Impede prestador de consultar serviço de outro prestador', async (t) => {
     const servico = {
         id: 31,
         id_cliente: CLIENTE.cpf,
-        id_prestador: '99999999000199'
+        id_prestador: '99999999000199',
     };
 
-    const buscar = t.mock.method(
-        Servico,
-        'findByPk',
-        async () => servico
-    );
+    const buscar = t.mock.method(Servico, 'findByPk', async () => servico);
 
     const res = criarResposta();
 
     await controller.show(
         criarRequisicao({
             usuarioId: PRESTADOR.id_usuario,
-            params: { id: 31 }
+            params: { id: 31 },
         }),
         res
     );
@@ -583,29 +491,21 @@ test('Impede cliente de atualizar serviço de outro cliente', async (t) => {
         id: 32,
         id_cliente: '99999999999',
         id_prestador: PRESTADOR.cnpj,
-        id_agenda: 1
+        id_agenda: 1,
     };
 
-    const buscar = t.mock.method(
-        Servico,
-        'findByPk',
-        async () => servico
-    );
+    const buscar = t.mock.method(Servico, 'findByPk', async () => servico);
 
-    const buscarAgenda = t.mock.method(
-        Agenda,
-        'findByPk',
-        async () => ({
-            update: t.mock.fn(async () => {})
-        })
-    );
+    const buscarAgenda = t.mock.method(Agenda, 'findByPk', async () => ({
+        update: t.mock.fn(async () => {}),
+    }));
 
     const res = criarResposta();
 
     await controller.update(
         criarRequisicao({
             params: { id: 32 },
-            body: { local: 'Novo endereço' }
+            body: { local: 'Novo endereço' },
         }),
         res
     );
@@ -622,22 +522,14 @@ test('Impede prestador de atualizar serviço de outro prestador', async (t) => {
         id: 33,
         id_cliente: CLIENTE.cpf,
         id_prestador: '99999999000199',
-        id_agenda: 1
+        id_agenda: 1,
     };
 
-    const buscar = t.mock.method(
-        Servico,
-        'findByPk',
-        async () => servico
-    );
+    const buscar = t.mock.method(Servico, 'findByPk', async () => servico);
 
-    const buscarAgenda = t.mock.method(
-        Agenda,
-        'findByPk',
-        async () => ({
-            update: t.mock.fn(async () => {})
-        })
-    );
+    const buscarAgenda = t.mock.method(Agenda, 'findByPk', async () => ({
+        update: t.mock.fn(async () => {}),
+    }));
 
     const res = criarResposta();
 
@@ -645,7 +537,7 @@ test('Impede prestador de atualizar serviço de outro prestador', async (t) => {
         criarRequisicao({
             usuarioId: PRESTADOR.id_usuario,
             params: { id: 33 },
-            body: { local: 'Novo endereço' }
+            body: { local: 'Novo endereço' },
         }),
         res
     );
@@ -664,20 +556,16 @@ test('Impede cliente de excluir serviço de outro cliente', async (t) => {
         id: 34,
         id_cliente: '99999999999',
         id_prestador: PRESTADOR.cnpj,
-        destroy: destruir
+        destroy: destruir,
     };
 
-    t.mock.method(
-        Servico,
-        'findByPk',
-        async () => servico
-    );
+    t.mock.method(Servico, 'findByPk', async () => servico);
 
     const res = criarResposta();
 
     await controller.destroy(
         criarRequisicao({
-            params: { id: 34 }
+            params: { id: 34 },
         }),
         res
     );
@@ -695,21 +583,17 @@ test('Impede prestador de excluir serviço de outro prestador', async (t) => {
         id: 35,
         id_cliente: CLIENTE.cpf,
         id_prestador: '99999999000199',
-        destroy: destruir
+        destroy: destruir,
     };
 
-    t.mock.method(
-        Servico,
-        'findByPk',
-        async () => servico
-    );
+    t.mock.method(Servico, 'findByPk', async () => servico);
 
     const res = criarResposta();
 
     await controller.destroy(
         criarRequisicao({
             usuarioId: PRESTADOR.id_usuario,
-            params: { id: 35 }
+            params: { id: 35 },
         }),
         res
     );
@@ -722,18 +606,11 @@ test('Impede acesso de usuário sem perfil cadastrado', async (t) => {
     t.mock.method(Cliente, 'findOne', async () => null);
     t.mock.method(Prestador, 'findOne', async () => null);
 
-    const listar = t.mock.method(
-        Servico,
-        'findAll',
-        async () => []
-    );
+    const listar = t.mock.method(Servico, 'findAll', async () => []);
 
     const res = criarResposta();
 
-    await controller.index(
-        criarRequisicao(),
-        res
-    );
+    await controller.index(criarRequisicao(), res);
 
     assert.equal(res.statusCode, 403);
     assert.equal(listar.mock.callCount(), 0);
@@ -743,18 +620,11 @@ test('Impede acesso de usuário com perfis conflitantes', async (t) => {
     t.mock.method(Cliente, 'findOne', async () => CLIENTE);
     t.mock.method(Prestador, 'findOne', async () => PRESTADOR);
 
-    const listar = t.mock.method(
-        Servico,
-        'findAll',
-        async () => []
-    );
+    const listar = t.mock.method(Servico, 'findAll', async () => []);
 
     const res = criarResposta();
 
-    await controller.index(
-        criarRequisicao(),
-        res
-    );
+    await controller.index(criarRequisicao(), res);
 
     assert.equal(res.statusCode, 403);
     assert.equal(listar.mock.callCount(), 0);

@@ -8,14 +8,7 @@ test(
     'Integração real: cadastro, consulta, atualização e exclusão no MariaDB',
     { skip: process.env.ENV_FILE !== '.env.test' },
     async (t) => {
-        const {
-            sequelize,
-            Usuario,
-            Cliente,
-            Prestador,
-            Agenda,
-            Servico,
-        } = require('../models');
+        const { sequelize, Usuario, Cliente, Prestador, Agenda, Servico } = require('../models');
 
         let transaction;
 
@@ -49,7 +42,7 @@ test(
                 email: `cliente-${randomUUID()}@teste.local`,
                 senha: 'senha-ficticia-de-teste',
             },
-            { transaction },
+            { transaction }
         );
 
         // Criar usuário prestador.
@@ -59,7 +52,7 @@ test(
                 email: `prestador-${randomUUID()}@teste.local`,
                 senha: 'senha-ficticia-de-teste',
             },
-            { transaction },
+            { transaction }
         );
 
         // Criar cliente.
@@ -69,7 +62,7 @@ test(
                 cpf,
                 observacoes: 'Registro de teste',
             },
-            { transaction },
+            { transaction }
         );
 
         // Criar prestador.
@@ -78,10 +71,10 @@ test(
                 id_usuario: usuarioPrestador.id,
                 cnpj,
                 servicoPrestado: 'Serviço de teste',
-                preco: 75.00,
+                preco: 75.0,
                 avaliacao: 5,
             },
-            { transaction },
+            { transaction }
         );
 
         // Criar horário.
@@ -90,7 +83,7 @@ test(
                 horario: new Date('2030-01-10T12:00:00-03:00'),
                 local: 'Local de teste',
             },
-            { transaction },
+            { transaction }
         );
 
         // Registrar serviço.
@@ -102,7 +95,7 @@ test(
                 tag: 'Teste de integração',
                 descricao: 'Primeira descrição',
             },
-            { transaction },
+            { transaction }
         );
 
         assert.ok(servico.id);
@@ -123,10 +116,7 @@ test(
         assert.equal(encontrado.agenda.id, agenda.id);
 
         // Atualizar descrição.
-        await servico.update(
-            { descricao: 'Descrição atualizada' },
-            { transaction },
-        );
+        await servico.update({ descricao: 'Descrição atualizada' }, { transaction });
 
         const atualizado = await Servico.findByPk(servico.id, {
             transaction,
@@ -142,5 +132,5 @@ test(
         });
 
         assert.equal(removido, null);
-    },
+    }
 );

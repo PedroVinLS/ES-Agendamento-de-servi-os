@@ -12,13 +12,7 @@ test(
     'Integridade referencial e restrições do MariaDB',
     { skip: process.env.ENV_FILE !== '.env.test' },
     async (t) => {
-        const {
-            sequelize,
-            Usuario,
-            Cliente,
-            Prestador,
-            Agenda,
-        } = require('../models');
+        const { sequelize, Usuario, Cliente, Prestador, Agenda } = require('../models');
 
         const queryInterface = sequelize.getQueryInterface();
         let transaction;
@@ -47,7 +41,7 @@ test(
                     email: `${randomUUID()}@teste.invalid`,
                     senha: 'senha-ficticia',
                 },
-                { transaction },
+                { transaction }
             );
 
         const usuarioCliente = await criarUsuario('Cliente de teste');
@@ -64,7 +58,7 @@ test(
                 cpf,
                 observacoes: 'Teste',
             },
-            { transaction },
+            { transaction }
         );
 
         const prestador = await Prestador.create(
@@ -75,7 +69,7 @@ test(
                 preco: 75,
                 avaliacao: 5,
             },
-            { transaction },
+            { transaction }
         );
 
         const agenda = await Agenda.create(
@@ -83,22 +77,19 @@ test(
                 horario: new Date('2030-01-10T12:00:00-03:00'),
                 local: 'Local de teste',
             },
-            { transaction },
+            { transaction }
         );
 
         // Gera um ID que não existe na tabela USUARIO.
         const [usuarios] = await sequelize.query(
             'SELECT COALESCE(MAX(id), 0) + 1000 AS id FROM USUARIO',
-            { transaction },
+            { transaction }
         );
 
         const usuarioInexistente = Number(usuarios[0].id);
 
         // Confirma que o ID realmente não existe.
-        assert.equal(
-            await Usuario.findByPk(usuarioInexistente, { transaction }),
-            null,
-        );
+        assert.equal(await Usuario.findByPk(usuarioInexistente, { transaction }), null);
 
         await t.test('Rejeita prestador com usuário inexistente', async () => {
             await assert.rejects(
@@ -114,9 +105,9 @@ test(
                                 avaliacao: 0,
                             },
                         ],
-                        { transaction },
+                        { transaction }
                     ),
-                (error) => Boolean(error.parent || error.original),
+                (error) => Boolean(error.parent || error.original)
             );
         });
 
@@ -134,9 +125,9 @@ test(
                                 avaliacao: 0,
                             },
                         ],
-                        { transaction },
+                        { transaction }
                     ),
-                (error) => Boolean(error.parent || error.original),
+                (error) => Boolean(error.parent || error.original)
             );
         });
 
@@ -154,19 +145,16 @@ test(
                                 avaliacao: 6,
                             },
                         ],
-                        { transaction },
+                        { transaction }
                     ),
-                (error) => Boolean(error.parent || error.original),
+                (error) => Boolean(error.parent || error.original)
             );
         });
 
         await t.test('Rejeita serviço com cliente inexistente', async () => {
             const cpfInexistente = numeroAleatorio(11);
 
-            assert.equal(
-                await Cliente.findByPk(cpfInexistente, { transaction }),
-                null,
-            );
+            assert.equal(await Cliente.findByPk(cpfInexistente, { transaction }), null);
 
             await assert.rejects(
                 () =>
@@ -180,19 +168,16 @@ test(
                                 tag: 'Teste',
                             },
                         ],
-                        { transaction },
+                        { transaction }
                     ),
-                (error) => Boolean(error.parent || error.original),
+                (error) => Boolean(error.parent || error.original)
             );
         });
 
         await t.test('Rejeita serviço com prestador inexistente', async () => {
             const cnpjInexistente = numeroAleatorio(14);
 
-            assert.equal(
-                await Prestador.findByPk(cnpjInexistente, { transaction }),
-                null,
-            );
+            assert.equal(await Prestador.findByPk(cnpjInexistente, { transaction }), null);
 
             await assert.rejects(
                 () =>
@@ -206,24 +191,21 @@ test(
                                 tag: 'Teste',
                             },
                         ],
-                        { transaction },
+                        { transaction }
                     ),
-                (error) => Boolean(error.parent || error.original),
+                (error) => Boolean(error.parent || error.original)
             );
         });
 
         await t.test('Rejeita serviço com agenda inexistente', async () => {
             const [agendas] = await sequelize.query(
                 'SELECT COALESCE(MAX(id), 0) + 1000 AS id FROM AGENDA',
-                { transaction },
+                { transaction }
             );
 
             const agendaInexistente = Number(agendas[0].id);
 
-            assert.equal(
-                await Agenda.findByPk(agendaInexistente, { transaction }),
-                null,
-            );
+            assert.equal(await Agenda.findByPk(agendaInexistente, { transaction }), null);
 
             await assert.rejects(
                 () =>
@@ -237,10 +219,10 @@ test(
                                 tag: 'Teste',
                             },
                         ],
-                        { transaction },
+                        { transaction }
                     ),
-                (error) => Boolean(error.parent || error.original),
+                (error) => Boolean(error.parent || error.original)
             );
         });
-    },
+    }
 );

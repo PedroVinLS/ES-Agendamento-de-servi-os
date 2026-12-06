@@ -1,4 +1,3 @@
-
 'use strict';
 
 /**
@@ -28,7 +27,6 @@ function validarPreco(preco) {
 
     return Number.isFinite(valor) && valor >= 0.01;
 }
-
 
 /**
  * Valida o nome do serviço.
@@ -65,10 +63,7 @@ function validarTelefone(telefone) {
         return true;
     }
 
-    if (
-        typeof telefone !== 'object' ||
-        Array.isArray(telefone)
-    ) {
+    if (typeof telefone !== 'object' || Array.isArray(telefone)) {
         return false;
     }
 
@@ -98,12 +93,8 @@ function validarDisponibilidade(disponibilidade) {
 
     const horariosRegistrados = new Set();
 
-    return disponibilidade.every(horario => {
-        if (
-            horario === null ||
-            typeof horario !== 'object' ||
-            Array.isArray(horario)
-        ) {
+    return disponibilidade.every((horario) => {
+        if (horario === null || typeof horario !== 'object' || Array.isArray(horario)) {
             return false;
         }
 
@@ -135,8 +126,6 @@ function validarDisponibilidade(disponibilidade) {
     });
 }
 
-
-
 /**
  * Valida os dados completos do cadastro de serviço.
  * Retorna se os dados são válidos e os erros encontrados.
@@ -147,50 +136,36 @@ function validarDisponibilidade(disponibilidade) {
 function validarCadastroServico(dados) {
     const erros = [];
 
-    if (
-        dados === null ||
-        typeof dados !== 'object' ||
-        Array.isArray(dados)
-    ) {
+    if (dados === null || typeof dados !== 'object' || Array.isArray(dados)) {
         return {
             valido: false,
-            erros: ['Os dados do serviço são inválidos.']
+            erros: ['Os dados do serviço são inválidos.'],
         };
     }
 
     if (!validarNome(dados.name)) {
-        erros.push(
-            'O nome deve conter de 1 a 100 caracteres válidos.'
-        );
+        erros.push('O nome deve conter de 1 a 100 caracteres válidos.');
     }
 
     if (!validarDescricao(dados.description)) {
-        erros.push(
-            'A descrição deve conter de 1 a 300 caracteres válidos.'
-        );
+        erros.push('A descrição deve conter de 1 a 300 caracteres válidos.');
     }
 
     if (!validarPreco(dados.minimumPrice)) {
-        erros.push(
-            'O preço deve ser de no mínimo R$ 0,01, com até duas casas decimais.'
-        );
+        erros.push('O preço deve ser de no mínimo R$ 0,01, com até duas casas decimais.');
     }
 
     if (!validarTelefone(dados.phone)) {
-        erros.push(
-            'O telefone informado é inválido.'
-        );
+        erros.push('O telefone informado é inválido.');
     }
 
     if (!validarDisponibilidade(dados.availability)) {
-        erros.push(
-            'Informe pelo menos um horário válido.'
-        );
+        erros.push('Informe pelo menos um horário válido.');
     }
 
     return {
         valido: erros.length === 0,
-        erros
+        erros,
     };
 }
 
@@ -200,5 +175,5 @@ module.exports = {
     validarDescricao,
     validarTelefone,
     validarDisponibilidade,
-    validarCadastroServico
+    validarCadastroServico,
 };

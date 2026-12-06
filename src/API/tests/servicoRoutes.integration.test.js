@@ -1,4 +1,3 @@
-
 'use strict';
 
 // Define um segredo exclusivo para o processo de testes,
@@ -12,39 +11,30 @@ const jwt = require('jsonwebtoken');
 
 const app = require('../app');
 
-const {
-    Usuario,
-    Cliente,
-    Prestador,
-    Servico
-} = require('../models');
+const { Usuario, Cliente, Prestador, Servico } = require('../models');
 
 const usuarioCliente = {
-    id: 1
+    id: 1,
 };
 
 const cliente = {
     id: 1,
     id_usuario: 1,
-    cpf: '12345678901'
+    cpf: '12345678901',
 };
 
 const prestador = {
     id: 2,
     id_usuario: 2,
-    cnpj: '12345678000190'
+    cnpj: '12345678000190',
 };
 
 function gerarToken(idUsuario) {
-    return jwt.sign(
-        {},
-        process.env.JWT_SECRET,
-        {
-            subject: String(idUsuario),
-            expiresIn: '1h',
-            algorithm: 'HS256'
-        }
-    );
+    return jwt.sign({}, process.env.JWT_SECRET, {
+        subject: String(idUsuario),
+        expiresIn: '1h',
+        algorithm: 'HS256',
+    });
 }
 
 test('Integração HTTP das rotas de serviço', async (t) => {
@@ -77,31 +67,15 @@ test('Integração HTTP das rotas de serviço', async (t) => {
     const baseURL = `http://127.0.0.1:${endereco.port}`;
 
     // Mocks dos models utilizados pelas rotas e controllers.
-    t.mock.method(
-        Usuario,
-        'findByPk',
-        async (id) => ({
-            id: Number(id)
-        })
-    );
+    t.mock.method(Usuario, 'findByPk', async (id) => ({
+        id: Number(id),
+    }));
 
-    t.mock.method(
-        Cliente,
-        'findOne',
-        async () => clienteAtual
-    );
+    t.mock.method(Cliente, 'findOne', async () => clienteAtual);
 
-    t.mock.method(
-        Prestador,
-        'findOne',
-        async () => prestadorAtual
-    );
+    t.mock.method(Prestador, 'findOne', async () => prestadorAtual);
 
-    t.mock.method(
-        Servico,
-        'findAll',
-        async () => []
-    );
+    t.mock.method(Servico, 'findAll', async () => []);
 
     await t.test('Deve rejeitar requisição sem token', async () => {
         const resposta = await fetch(`${baseURL}/servico`);
@@ -112,8 +86,8 @@ test('Integração HTTP das rotas de serviço', async (t) => {
     await t.test('Deve rejeitar token inválido', async () => {
         const resposta = await fetch(`${baseURL}/servico`, {
             headers: {
-                Authorization: 'Bearer token-invalido'
-            }
+                Authorization: 'Bearer token-invalido',
+            },
         });
 
         assert.equal(resposta.status, 401);
@@ -127,8 +101,8 @@ test('Integração HTTP das rotas de serviço', async (t) => {
 
         const resposta = await fetch(`${baseURL}/servico`, {
             headers: {
-                Authorization: `Bearer ${token}`
-            }
+                Authorization: `Bearer ${token}`,
+            },
         });
 
         assert.equal(resposta.status, 200);
@@ -148,9 +122,9 @@ test('Integração HTTP das rotas de serviço', async (t) => {
             method: 'POST',
             headers: {
                 Authorization: `Bearer ${token}`,
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
             },
-            body: JSON.stringify({})
+            body: JSON.stringify({}),
         });
 
         assert.equal(resposta.status, 403);

@@ -1,4 +1,3 @@
-const { execSync } = require('child_process');
 const { spawnSync } = require('child_process');
 
 function runCommand(command, description, options = {}) {
@@ -7,7 +6,7 @@ function runCommand(command, description, options = {}) {
     const result = spawnSync(command, {
         shell: true,
         encoding: 'utf8',
-        env: process.env
+        env: process.env,
     });
 
     if (result.stdout) {
@@ -23,10 +22,7 @@ function runCommand(command, description, options = {}) {
 
         const alreadyExists =
             options.ignoreAlreadyExists &&
-            (
-                output.includes('already exists') ||
-                output.includes('42P04')
-            );
+            (output.includes('already exists') || output.includes('42P04'));
 
         if (alreadyExists) {
             console.log('⚠️ Banco de dados já existe. Prosseguindo...');
@@ -42,7 +38,6 @@ function runCommand(command, description, options = {}) {
         process.exit(1);
     }
 }
-
 
 console.log('🚀 Iniciando setup do banco de dados...');
 

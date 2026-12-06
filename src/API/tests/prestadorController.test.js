@@ -1,4 +1,3 @@
-
 'use strict';
 
 const test = require('node:test');
@@ -20,7 +19,7 @@ function criarResposta() {
         json(dados) {
             this.dados = dados;
             return this;
-        }
+        },
     };
 }
 
@@ -29,7 +28,7 @@ function dadosValidos() {
         id_usuario: 1,
         cnpj: '12345678000190',
         servicoPrestado: 'Corte masculino',
-        preco: 25.50
+        preco: 25.5,
     };
 }
 
@@ -43,7 +42,7 @@ test('Recusa preço inválido antes de consultar o banco', async (t) => {
 
     const req = {
         usuarioAutenticado: { id: 1 },
-        body: { ...dadosValidos(), preco: 0 }
+        body: { ...dadosValidos(), preco: 0 },
     };
 
     const res = criarResposta();
@@ -65,7 +64,7 @@ test('Recusa serviço sem nome antes de consultar o banco', async (t) => {
 
     const req = {
         usuarioAutenticado: { id: 1 },
-        body: { ...dadosValidos(), servicoPrestado: '' }
+        body: { ...dadosValidos(), servicoPrestado: '' },
     };
 
     const res = criarResposta();
@@ -79,12 +78,12 @@ test('Recusa serviço sem nome antes de consultar o banco', async (t) => {
 
 test('Recusa cadastro quando usuário já é cliente', async (t) => {
     t.mock.method(Cliente, 'findOne', async () => ({
-        cpf: '12345678901'
+        cpf: '12345678901',
     }));
 
     const req = {
         usuarioAutenticado: { id: 1 },
-        body: dadosValidos()
+        body: dadosValidos(),
     };
 
     const res = criarResposta();
@@ -107,7 +106,7 @@ test('Cadastra prestador com dados válidos na lógica atual', async (t) => {
 
     const req = {
         usuarioAutenticado: { id: 1 },
-        body: dados
+        body: dados,
     };
 
     const res = criarResposta();
@@ -127,7 +126,7 @@ test('Recusa cadastro sem autenticação', async (t) => {
     });
 
     const req = {
-        body: dadosValidos()
+        body: dadosValidos(),
     };
 
     const res = criarResposta();
@@ -150,8 +149,8 @@ test('Recusa cadastro em nome de outro usuário', async (t) => {
         usuarioAutenticado: { id: 1 },
         body: {
             ...dadosValidos(),
-            id_usuario: 8
-        }
+            id_usuario: 8,
+        },
     };
 
     const res = criarResposta();
@@ -162,23 +161,22 @@ test('Recusa cadastro em nome de outro usuário', async (t) => {
     assert.equal(consultouBanco, false);
 });
 
-
 test('Recusa atualização de outro prestador', async (t) => {
     let atualizou = false;
 
     t.mock.method(Prestador, 'findByPk', async () => ({
         id_usuario: 8,
         servicoPrestado: 'Corte masculino',
-        preco: 25.50,
+        preco: 25.5,
         update: async () => {
             atualizou = true;
-        }
+        },
     }));
 
     const req = {
         usuarioAutenticado: { id: 1 },
         params: { cnpj: '12345678000190' },
-        body: { preco: 30 }
+        body: { preco: 30 },
     };
 
     const res = criarResposta();
@@ -195,11 +193,11 @@ test('Permite atualização do próprio prestador', async (t) => {
     const prestador = {
         id_usuario: 1,
         servicoPrestado: 'Corte masculino',
-        preco: 25.50,
+        preco: 25.5,
         async update(dados) {
             dadosAtualizados = dados;
             Object.assign(this, dados);
-        }
+        },
     };
 
     t.mock.method(Prestador, 'findByPk', async () => prestador);
@@ -207,7 +205,7 @@ test('Permite atualização do próprio prestador', async (t) => {
     const req = {
         usuarioAutenticado: { id: 1 },
         params: { cnpj: '12345678000190' },
-        body: { preco: 30 }
+        body: { preco: 30 },
     };
 
     const res = criarResposta();
@@ -225,12 +223,12 @@ test('Recusa exclusão de outro prestador', async (t) => {
         id_usuario: 8,
         destroy: async () => {
             excluiu = true;
-        }
+        },
     }));
 
     const req = {
         usuarioAutenticado: { id: 1 },
-        params: { cnpj: '12345678000190' }
+        params: { cnpj: '12345678000190' },
     };
 
     const res = criarResposta();
@@ -248,12 +246,12 @@ test('Permite exclusão do próprio prestador', async (t) => {
         id_usuario: 1,
         destroy: async () => {
             excluiu = true;
-        }
+        },
     }));
 
     const req = {
         usuarioAutenticado: { id: 1 },
-        params: { cnpj: '12345678000190' }
+        params: { cnpj: '12345678000190' },
     };
 
     const res = criarResposta();

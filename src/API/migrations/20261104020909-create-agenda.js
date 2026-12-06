@@ -18,11 +18,11 @@ module.exports = {
             local: {
                 type: Sequelize.STRING(255),
                 allowNull: false,
-            }
+            },
         });
     },
 
     async down(queryInterface) {
         await queryInterface.dropTable('AGENDA');
-    }
+    },
 };

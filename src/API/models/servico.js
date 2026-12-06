@@ -1,14 +1,9 @@
+'use strict';
 
-'use strict'
-
-const {
-    Model
-} = require('sequelize');
+const { Model } = require('sequelize');
 
 module.exports = (sequelize, DataTypes) => {
-
     class Servico extends Model {
-
         static associate(models) {
             this.belongsTo(models.Cliente, {
                 foreignKey: 'id_cliente',
@@ -35,38 +30,41 @@ module.exports = (sequelize, DataTypes) => {
         }
     }
 
-    Servico.init({
-        id: {
-            type: DataTypes.INTEGER,
-            autoIncrement: true,
-            primaryKey: true,
+    Servico.init(
+        {
+            id: {
+                type: DataTypes.INTEGER,
+                autoIncrement: true,
+                primaryKey: true,
+            },
+            id_cliente: {
+                type: DataTypes.CHAR(11),
+                allowNull: false,
+            },
+            id_prestador: {
+                type: DataTypes.CHAR(14),
+                allowNull: false,
+            },
+            id_agenda: {
+                type: DataTypes.INTEGER,
+                allowNull: false,
+            },
+            tag: {
+                type: DataTypes.STRING(100),
+                allowNull: true,
+            },
+            descricao: {
+                type: DataTypes.TEXT,
+                allowNull: true,
+            },
         },
-        id_cliente: {
-            type: DataTypes.CHAR(11),
-            allowNull: false,
-        },
-        id_prestador: {
-            type: DataTypes.CHAR(14),
-            allowNull: false,
-        },
-        id_agenda: {
-            type: DataTypes.INTEGER,
-            allowNull: false,
-        },
-        tag: {
-            type: DataTypes.STRING(100),
-            allowNull: true
-        },
-        descricao: {
-            type: DataTypes.TEXT,
-            allowNull: true
+        {
+            sequelize,
+            modelName: 'Servico',
+            tableName: 'SERVICO',
+            timestamps: false,
         }
-    }, {
-        sequelize,
-        modelName: 'Servico',
-        tableName: 'SERVICO',
-        timestamps: false,
-    });
+    );
 
     return Servico;
 };

@@ -1,9 +1,8 @@
-
 'use strict';
 
 require('dotenv').config({
     path: process.env.ENV_FILE || '.env',
-    override: true
+    override: true,
 });
 
 const app = require('./app');
