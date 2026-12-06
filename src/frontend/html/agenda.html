@@ -10,7 +10,7 @@
 
     <title>Agendamento de Serviços | ServiceOne</title>
 
-    <link rel="stylesheet" href="../css/agenda.css">git a
+    <link rel="stylesheet" href="../css/agenda.css">
 
     <script src="../js/agenda.js" defer></script>
 </head>
@@ -136,6 +136,19 @@
                 <!-- ================================= -->
 
                 <div class="action-area">
+
+                    <label class="location-field" for="booking-location">
+                        Local de atendimento
+                        <input
+                            id="booking-location"
+                            name="local"
+                            type="text"
+                            maxlength="255"
+                            value="A combinar"
+                            required>
+                    </label>
+
+                    <p id="agenda-status" role="status" aria-live="polite"></p>
 
                     <button
                         id="confirm-button"
