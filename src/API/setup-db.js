@@ -17,6 +17,4 @@ runCommand('npx sequelize-cli db:create', 'criar o banco de dados');
 
 runCommand('npx sequelize-cli db:migrate', 'rodar todas as migrations');
 
-runCommand('npx sequelize-cli db:seed:all', 'rodar todos os seeders');
-
 console.log('\n🎉 Banco de dados pronto e populado com sucesso!');
