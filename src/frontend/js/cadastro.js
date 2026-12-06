@@ -1,7 +1,7 @@
 "use strict";
 
 const API_BASE_URL =
-    "http://127.0.0.1:3000";
+    "https://es-agendamento-de-servi-os.onrender.com";
 
 async function apiRequest(endpoint, method, data, token = null) {
     const headers = {
