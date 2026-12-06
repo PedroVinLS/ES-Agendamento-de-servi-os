@@ -73,36 +73,6 @@ docker compose down
 
 Para instalar as dependências ou executar os comandos de desenvolvimento da API, entre em `src/API/` antes de usar npm. Os comandos e os passos para configurar o banco de testes estão em [docs/TESTES.md](docs/TESTES.md).
 
-
-## 🗂️ Organização dos arquivos 
-ES-Agendamento-de-servicos/
-│
-├── controllers/
-├── middlewares/
-├── migrations/
-├── models/
-├── routes/
-├── validators/
-│
-├── src/
-│   └── frontend/
-│       ├── html/
-│       ├── css/
-│       └── js/
-│
-├── tests/
-│
-├── docs/
-│   ├── ARQUITETURA.md
-│   ├── PROJETO.md
-│   ├── REQUISITOS.md
-│   ├── PROCESSO.md
-│   └── contrato/
-│
-├── README.md
-├── TESTES.md
-├── package.json
-└── compose.yaml 
 ## 🤝 Contribuição
 
 As diretrizes de contribuição estão descritas em [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
