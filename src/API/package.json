@@ -5,7 +5,7 @@
   "main": "server.js",
   "scripts": {
     "test": "node --test",
-    "start": "node server.js",
+    "start": "node setup-db.js && node server.js",
     "dev": "nodemon server.js",
     "lint": "cd ../.. && eslint --config src/API/eslint.config.js src/API src/frontend/js",
     "format": "prettier --config .prettierrc.json --ignore-path .prettierignore --write ../..",
