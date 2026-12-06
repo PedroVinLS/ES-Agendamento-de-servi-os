@@ -102,7 +102,7 @@ ES-Agendamento-de-servicos/
 ├── README.md
 ├── TESTES.md
 ├── package.json
-└── compose.yaml
+└── compose.yaml 
 ## 🤝 Contribuição
 
 As diretrizes de contribuição estão descritas em [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
