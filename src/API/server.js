@@ -18,7 +18,7 @@ async function iniciarServidor() {
         console.log('Conexão com database estabelecida!');
 
         app.listen(PORT, () => {
-            console.log(`API rodando em http://localhost:${PORT}`);
+            console.log(`API rodando.`);
         });
     } catch (error) {
         console.error('Não foi possível conectar ao database.');
