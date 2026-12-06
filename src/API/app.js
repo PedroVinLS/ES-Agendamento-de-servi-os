@@ -43,7 +43,7 @@ app.get('/health', async (req, res) => {
             banco: 'conectado'
         });
     } catch (error) {
-        console.error('Erro ao acessar o MySQL:', error.message);
+        console.error('Erro ao acessar database:', error.message);
 
         res.status(503).json({
             api: 'online',
