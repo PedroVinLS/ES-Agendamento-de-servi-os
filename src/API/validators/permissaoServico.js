@@ -1,4 +1,3 @@
-
 'use strict';
 
 /**
@@ -29,5 +28,5 @@ function verificarPermissaoCadastro(usuarioAutenticado, idUsuarioSolicitado) {
 }
 
 module.exports = {
-    verificarPermissaoCadastro
+    verificarPermissaoCadastro,
 };

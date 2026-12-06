@@ -1,15 +1,10 @@
-
 'use strict';
 
 const { Prestador, Usuario, Cliente } = require('../models');
 
-const {
-    validarServicoPrestador
-} = require('../validators/servicoPrestadorValidator');
+const { validarServicoPrestador } = require('../validators/servicoPrestadorValidator');
 
-const {
-    verificarPermissaoCadastro
-} = require('../validators/permissaoServico');
+const { verificarPermissaoCadastro } = require('../validators/permissaoServico');
 
 class prestadorController {
     async index(req, res) {
@@ -19,7 +14,7 @@ class prestadorController {
             return res.json(prestadores);
         } catch (erro) {
             return res.status(400).json({
-                error: erro.message
+                error: erro.message,
             });
         }
     }
@@ -30,14 +25,14 @@ class prestadorController {
 
             if (!prestador) {
                 return res.status(404).json({
-                    error: 'Prestador não encontrado.'
+                    error: 'Prestador não encontrado.',
                 });
             }
 
             return res.json(prestador);
         } catch (erro) {
             return res.status(400).json({
-                error: erro.message
+                error: erro.message,
             });
         }
     }
@@ -46,16 +41,13 @@ class prestadorController {
         try {
             if (!req.usuarioAutenticado) {
                 return res.status(401).json({
-                    error: 'Autenticação necessária para cadastrar prestador.'
+                    error: 'Autenticação necessária para cadastrar prestador.',
                 });
             }
 
-            if (!verificarPermissaoCadastro(
-                req.usuarioAutenticado,
-                req.body?.id_usuario
-            )) {
+            if (!verificarPermissaoCadastro(req.usuarioAutenticado, req.body?.id_usuario)) {
                 return res.status(403).json({
-                    error: 'Você não tem permissão para realizar este cadastro.'
+                    error: 'Você não tem permissão para realizar este cadastro.',
                 });
             }
 
@@ -64,19 +56,19 @@ class prestadorController {
             if (!resultado.valido) {
                 return res.status(400).json({
                     error: 'Dados do serviço inválidos.',
-                    detalhes: resultado.erros
+                    detalhes: resultado.erros,
                 });
             }
 
             const cliente = await Cliente.findOne({
                 where: {
-                    id_usuario: req.body.id_usuario
-                }
+                    id_usuario: req.body.id_usuario,
+                },
             });
 
             if (cliente) {
                 return res.status(409).json({
-                    error: 'Este usuário já está registrado como cliente.'
+                    error: 'Este usuário já está registrado como cliente.',
                 });
             }
 
@@ -85,7 +77,7 @@ class prestadorController {
                 id_usuario: req.usuarioAutenticado.id,
                 cnpj: req.body.cnpj,
                 servicoPrestado: req.body.servicoPrestado.trim(),
-                preco: req.body.preco
+                preco: req.body.preco,
             };
 
             const novo = await Prestador.create(dadosCadastro);
@@ -95,7 +87,7 @@ class prestadorController {
             console.error('Erro ao cadastrar prestador:', erro.message);
 
             return res.status(400).json({
-                error: 'Não foi possível cadastrar o prestador.'
+                error: 'Não foi possível cadastrar o prestador.',
             });
         }
     }
@@ -104,7 +96,7 @@ class prestadorController {
         try {
             if (!req.usuarioAutenticado) {
                 return res.status(401).json({
-                    error: 'Autenticação necessária para atualizar prestador.'
+                    error: 'Autenticação necessária para atualizar prestador.',
                 });
             }
 
@@ -112,13 +104,13 @@ class prestadorController {
 
             if (!prestador) {
                 return res.status(404).json({
-                    error: 'Prestador não encontrado.'
+                    error: 'Prestador não encontrado.',
                 });
             }
 
             if (prestador.id_usuario !== req.usuarioAutenticado.id) {
                 return res.status(403).json({
-                    error: 'Você não tem permissão para atualizar este prestador.'
+                    error: 'Você não tem permissão para atualizar este prestador.',
                 });
             }
 
@@ -133,29 +125,24 @@ class prestadorController {
 
             if (Object.keys(dadosAtualizacao).length === 0) {
                 return res.status(400).json({
-                    error: 'Informe um serviço ou preço para atualizar.'
+                    error: 'Informe um serviço ou preço para atualizar.',
                 });
             }
 
             const resultado = validarServicoPrestador({
-                servicoPrestado:
-                    dadosAtualizacao.servicoPrestado ??
-                    prestador.servicoPrestado,
-                preco:
-                    dadosAtualizacao.preco ??
-                    prestador.preco
+                servicoPrestado: dadosAtualizacao.servicoPrestado ?? prestador.servicoPrestado,
+                preco: dadosAtualizacao.preco ?? prestador.preco,
             });
 
             if (!resultado.valido) {
                 return res.status(400).json({
                     error: 'Dados inválidos.',
-                    detalhes: resultado.erros
+                    detalhes: resultado.erros,
                 });
             }
 
             if (dadosAtualizacao.servicoPrestado !== undefined) {
-                dadosAtualizacao.servicoPrestado =
-                    dadosAtualizacao.servicoPrestado.trim();
+                dadosAtualizacao.servicoPrestado = dadosAtualizacao.servicoPrestado.trim();
             }
 
             await prestador.update(dadosAtualizacao);
@@ -165,7 +152,7 @@ class prestadorController {
             console.error('Erro ao atualizar prestador:', erro.message);
 
             return res.status(500).json({
-                error: 'Erro interno ao atualizar prestador.'
+                error: 'Erro interno ao atualizar prestador.',
             });
         }
     }
@@ -174,7 +161,7 @@ class prestadorController {
         try {
             if (!req.usuarioAutenticado) {
                 return res.status(401).json({
-                    error: 'Autenticação necessária para excluir prestador.'
+                    error: 'Autenticação necessária para excluir prestador.',
                 });
             }
 
@@ -182,26 +169,26 @@ class prestadorController {
 
             if (!prestador) {
                 return res.status(404).json({
-                    error: 'Prestador não encontrado.'
+                    error: 'Prestador não encontrado.',
                 });
             }
 
             if (prestador.id_usuario !== req.usuarioAutenticado.id) {
                 return res.status(403).json({
-                    error: 'Você não tem permissão para excluir este prestador.'
+                    error: 'Você não tem permissão para excluir este prestador.',
                 });
             }
 
             await prestador.destroy();
 
             return res.json({
-                message: 'Prestador excluído com sucesso.'
+                message: 'Prestador excluído com sucesso.',
             });
         } catch (erro) {
             console.error('Erro ao excluir prestador:', erro.message);
 
             return res.status(500).json({
-                error: 'Erro interno ao excluir prestador.'
+                error: 'Erro interno ao excluir prestador.',
             });
         }
     }
@@ -213,21 +200,21 @@ class prestadorController {
                     {
                         model: Usuario,
                         as: 'usuario',
-                        attributes: ['nome', 'email']
-                    }
-                ]
+                        attributes: ['nome', 'email'],
+                    },
+                ],
             });
 
             if (!prestador) {
                 return res.status(404).json({
-                    erro: 'Prestador não encontrado'
+                    erro: 'Prestador não encontrado',
                 });
             }
 
             return res.json(prestador);
         } catch (erro) {
             return res.status(400).json({
-                erro: erro.message
+                erro: erro.message,
             });
         }
     }

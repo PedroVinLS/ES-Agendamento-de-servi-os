@@ -7,34 +7,34 @@ module.exports = {
                 type: Sequelize.INTEGER,
                 allowNull: false,
                 autoIncrement: true,
-                primaryKey: true
+                primaryKey: true,
             },
 
             nome: {
                 type: Sequelize.STRING(150),
-                allowNull: false
+                allowNull: false,
             },
 
             dataCriacao: {
                 type: Sequelize.DATE,
                 allowNull: false,
-                defaultValue: Sequelize.literal('(CURRENT_DATE)')
+                defaultValue: Sequelize.literal('(CURRENT_DATE)'),
             },
 
             email: {
                 type: Sequelize.STRING(150),
                 allowNull: false,
-                unique: true
+                unique: true,
             },
 
             senha: {
                 type: Sequelize.STRING(255),
-                allowNull: false
-            }
+                allowNull: false,
+            },
         });
     },
 
     async down(queryInterface) {
         await queryInterface.dropTable('USUARIO');
-    }
+    },
 };

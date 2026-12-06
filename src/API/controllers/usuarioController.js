@@ -4,39 +4,39 @@ const { Usuario } = require('../models');
 const bcrypt = require('bcryptjs');
 
 class usuarioController {
-    async index (req, res) {
+    async index(req, res) {
         try {
             const usuarios = await Usuario.findAll({
-                attributes: { exclude: ['senha'] }
-        });
+                attributes: { exclude: ['senha'] },
+            });
             return res.json(usuarios);
         } catch (erro) {
-            return res.status(400).json({error : erro.message});
+            return res.status(400).json({ error: erro.message });
         }
     }
-    
-    async show (req, res) {
+
+    async show(req, res) {
         try {
             const usuario = await Usuario.findByPk(req.params.id, {
-                attributes: { exclude: ['senha'] }
+                attributes: { exclude: ['senha'] },
             });
 
             if (!usuario) {
-                return res.status(404).json({ error: "Usuário não encontrado."});
+                return res.status(404).json({ error: 'Usuário não encontrado.' });
             }
 
             return res.json(usuario);
         } catch (erro) {
-            return res.status(400).json({error : erro.message});
+            return res.status(400).json({ error: erro.message });
         }
     }
 
-    async create (req, res) {
+    async create(req, res) {
         try {
-            const dados = {...req.body};
+            const dados = { ...req.body };
 
             if (!dados.senha) {
-                return res.status(400).json({ error: 'A senha é obrigatória.'});
+                return res.status(400).json({ error: 'A senha é obrigatória.' });
             }
 
             dados.senha = await bcrypt.hash(dados.senha, 10);
@@ -48,19 +48,19 @@ class usuarioController {
 
             return res.status(201).json(resposta);
         } catch (erro) {
-            return res.status(400).json({error : erro.message});
+            return res.status(400).json({ error: erro.message });
         }
     }
-    
-    async update (req, res) {
+
+    async update(req, res) {
         try {
             const usuario = await Usuario.findByPk(req.params.id);
 
-            if(!usuario) {
-                return res.status(404).json({ error: 'Usuário não encontrado'});
+            if (!usuario) {
+                return res.status(404).json({ error: 'Usuário não encontrado' });
             }
 
-            const dados = {...req.body};
+            const dados = { ...req.body };
 
             if (dados.senha) {
                 dados.senha = await bcrypt.hash(dados.senha, 10);
@@ -75,23 +75,23 @@ class usuarioController {
 
             return res.json(resposta);
         } catch (erro) {
-            return res.status(400).json({error : erro.message});
+            return res.status(400).json({ error: erro.message });
         }
     }
 
-    async destroy (req, res) {
+    async destroy(req, res) {
         try {
             const usuario = await Usuario.findByPk(req.params.id);
 
             if (!usuario) {
-                return res.status(404).json({ error: 'Usuário não encontrado.'});
+                return res.status(404).json({ error: 'Usuário não encontrado.' });
             }
 
-            await usuario.destroy();  
+            await usuario.destroy();
 
-            return res.json({ message: 'Usuário excluído com sucesso.'});
+            return res.json({ message: 'Usuário excluído com sucesso.' });
         } catch (erro) {
-            return res.status(400).json({error : erro.message});
+            return res.status(400).json({ error: erro.message });
         }
     }
 }

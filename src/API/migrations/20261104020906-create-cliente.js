@@ -9,26 +9,26 @@ module.exports = {
                 unique: true,
                 references: {
                     model: 'USUARIO',
-                    key: 'id'
+                    key: 'id',
                 },
                 onUpdate: 'CASCADE',
-                onDelete: 'CASCADE'
+                onDelete: 'CASCADE',
             },
 
             cpf: {
                 type: Sequelize.CHAR(11),
                 allowNull: false,
-                primaryKey: true
+                primaryKey: true,
             },
 
             observacoes: {
                 type: Sequelize.TEXT,
-                allowNull: true
-            }
+                allowNull: true,
+            },
         });
     },
 
     async down(queryInterface) {
         await queryInterface.dropTable('CLIENTE');
-    }
+    },
 };

@@ -1,4 +1,3 @@
-
 'use strict';
 
 const test = require('node:test');
@@ -8,7 +7,7 @@ const jwt = require('jsonwebtoken');
 
 require('dotenv').config({
     path: process.env.ENV_FILE || '.env',
-    override: true
+    override: true,
 });
 
 const { Usuario } = require('../models');
@@ -28,7 +27,7 @@ function respostaSimulada() {
         json(dados) {
             this.dados = dados;
             return this;
-        }
+        },
     };
 }
 
@@ -37,22 +36,20 @@ function usuarioSimulado(senhaHash) {
         id: 1,
         nome: 'Usuario Teste',
         email: 'teste@exemplo.com',
-        senha: senhaHash
+        senha: senhaHash,
     };
 }
 
 test('Login aceita credenciais corretas', async (t) => {
     const hash = await bcrypt.hash('SenhaSegura123', 4);
 
-    t.mock.method(Usuario, 'findOne', async () =>
-        usuarioSimulado(hash)
-    );
+    t.mock.method(Usuario, 'findOne', async () => usuarioSimulado(hash));
 
     const req = {
         body: {
             email: 'teste@exemplo.com',
-            senha: 'SenhaSegura123'
-        }
+            senha: 'SenhaSegura123',
+        },
     };
 
     const res = respostaSimulada();
@@ -64,11 +61,7 @@ test('Login aceita credenciais corretas', async (t) => {
     assert.equal(res.dados.usuario.id, 1);
     assert.equal(res.dados.usuario.senha, undefined);
 
-    const payload = jwt.verify(
-        res.dados.token,
-        process.env.JWT_SECRET,
-        { algorithms: ['HS256'] }
-    );
+    const payload = jwt.verify(res.dados.token, process.env.JWT_SECRET, { algorithms: ['HS256'] });
 
     assert.equal(payload.sub, '1');
 });
@@ -76,15 +69,13 @@ test('Login aceita credenciais corretas', async (t) => {
 test('Login recusa senha incorreta', async (t) => {
     const hash = await bcrypt.hash('SenhaCorreta123', 4);
 
-    t.mock.method(Usuario, 'findOne', async () =>
-        usuarioSimulado(hash)
-    );
+    t.mock.method(Usuario, 'findOne', async () => usuarioSimulado(hash));
 
     const req = {
         body: {
             email: 'teste@exemplo.com',
-            senha: 'SenhaErrada123'
-        }
+            senha: 'SenhaErrada123',
+        },
     };
 
     const res = respostaSimulada();
@@ -120,8 +111,8 @@ test('Middleware recusa requisição sem token', async () => {
 test('Middleware recusa token inválido', async () => {
     const req = {
         headers: {
-            authorization: 'Bearer token-invalido'
-        }
+            authorization: 'Bearer token-invalido',
+        },
     };
 
     const res = respostaSimulada();
@@ -136,20 +127,16 @@ test('Middleware recusa token inválido', async () => {
 });
 
 test('Middleware recusa token expirado', async () => {
-    const token = jwt.sign(
-        {},
-        process.env.JWT_SECRET,
-        {
-            algorithm: 'HS256',
-            subject: '1',
-            expiresIn: -1
-        }
-    );
+    const token = jwt.sign({}, process.env.JWT_SECRET, {
+        algorithm: 'HS256',
+        subject: '1',
+        expiresIn: -1,
+    });
 
     const req = {
         headers: {
-            authorization: `Bearer ${token}`
-        }
+            authorization: `Bearer ${token}`,
+        },
     };
 
     const res = respostaSimulada();
@@ -162,24 +149,20 @@ test('Middleware recusa token expirado', async () => {
 });
 
 test('Middleware aceita token válido e identifica usuário', async (t) => {
-    const token = jwt.sign(
-        {},
-        process.env.JWT_SECRET,
-        {
-            algorithm: 'HS256',
-            subject: '1',
-            expiresIn: '1h'
-        }
-    );
+    const token = jwt.sign({}, process.env.JWT_SECRET, {
+        algorithm: 'HS256',
+        subject: '1',
+        expiresIn: '1h',
+    });
 
     t.mock.method(Usuario, 'findByPk', async () => ({
-        id: 1
+        id: 1,
     }));
 
     const req = {
         headers: {
-            authorization: `Bearer ${token}`
-        }
+            authorization: `Bearer ${token}`,
+        },
     };
 
     const res = respostaSimulada();

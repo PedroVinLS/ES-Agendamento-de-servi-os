@@ -1,4 +1,3 @@
-
 'use strict';
 
 const sequelize = require('../config/database');
@@ -15,11 +14,11 @@ const models = {
     Cliente,
     Prestador,
     Agenda,
-    Servico
+    Servico,
 };
 
 // Inicializa as associações de todos os Models
-Object.values(models).forEach(model => {
+Object.values(models).forEach((model) => {
     if (model.associate) {
         model.associate(models);
     }
@@ -31,5 +30,5 @@ module.exports = {
     Cliente,
     Prestador,
     Agenda,
-    Servico
+    Servico,
 };
