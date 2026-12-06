@@ -14,6 +14,11 @@ const days = [
     "SÁBADO"
 ];
 
+const API_BASE_URL =
+    "https://es-agendamento-de-servi-os.onrender.com";
+
+const AGENDA_CONTEXT_KEY = "app:agendaContext";
+
 const hours = Array.from(
     { length: 12 },
     (_, index) => ({
@@ -33,6 +38,8 @@ const pageTitle = document.getElementById("page-title");
 
 const confirmButton = document.getElementById("confirm-button");
 const cancelButton = document.getElementById("cancel-button");
+const bookingLocation = document.getElementById("booking-location");
+const agendaStatus = document.getElementById("agenda-status");
 
 
 /* Tutorial inicial */
@@ -97,6 +104,13 @@ const selectedSlots = new Set();
 
 const bookedSlots = new Set();
 
+const bookingIds = new Map();
+
+let agendaRecords = [];
+let bookingContext = null;
+let authToken = null;
+let isSaving = false;
+
 
 // Guarda os elementos HTML de cada horário.
 
@@ -118,6 +132,142 @@ function slotKey(dayIndex, hourIndex) {
 
     return `${dayIndex}-${hourIndex}`;
 
+}
+
+
+function dateForDay(dayIndex) {
+    const date = new Date();
+    const targetDay = dayIndex + 1;
+    const offset = (targetDay - date.getDay() + 7) % 7;
+
+    date.setDate(date.getDate() + offset);
+    date.setHours(0, 0, 0, 0);
+
+    return date;
+}
+
+
+function formatDate(date) {
+    return date.toLocaleDateString("pt-BR", {
+        day: "2-digit",
+        month: "2-digit"
+    });
+}
+
+
+function isPastSlot(button) {
+    const date = dateForDay(Number(button.dataset.dayIndex));
+    date.setHours(Number(button.dataset.start), 0, 0, 0);
+
+    return date.getTime() <= Date.now();
+}
+
+
+async function apiRequest(endpoint, { method = "GET", body } = {}) {
+    const headers = {
+        Accept: "application/json"
+    };
+
+    if (authToken) {
+        headers.Authorization = `Bearer ${authToken}`;
+    }
+
+    if (body !== undefined) {
+        headers["Content-Type"] = "application/json";
+    }
+
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+        method,
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body)
+    });
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+        throw new Error(
+            data.error || data.erro || "Não foi possível concluir a operação."
+        );
+    }
+
+    return data;
+}
+
+
+function getAgendaContext() {
+    try {
+        const context = JSON.parse(
+            sessionStorage.getItem(AGENDA_CONTEXT_KEY) || "null"
+        );
+
+        if (
+            !context ||
+            context.role !== "cliente" ||
+            !context.serviceId
+        ) {
+            return null;
+        }
+
+        return context;
+    } catch {
+        return null;
+    }
+}
+
+
+async function loadBookings() {
+    authToken = sessionStorage.getItem("es_token");
+    bookingContext = getAgendaContext();
+
+    if (!authToken || !bookingContext) {
+        agendaStatus.textContent =
+            "Entre como cliente e escolha um serviço antes de agendar.";
+        updateInterface();
+        return;
+    }
+
+    agendaStatus.textContent = "Carregando seus agendamentos...";
+
+    try {
+        const [agendas, servicos] = await Promise.all([
+            apiRequest("/agenda"),
+            apiRequest("/servico")
+        ]);
+
+        agendaRecords = Array.isArray(agendas) ? agendas : [];
+
+        const agendaPorId = new Map(
+            agendaRecords.map(agenda => [String(agenda.id), agenda])
+        );
+
+        for (const servico of Array.isArray(servicos) ? servicos : []) {
+            const agenda = agendaPorId.get(String(servico.id_agenda));
+            const date = agenda?.horario ? new Date(agenda.horario) : null;
+
+            if (!date || Number.isNaN(date.getTime())) {
+                continue;
+            }
+
+            const dayIndex = date.getDay() - 1;
+            const hourIndex = date.getHours() - 6;
+
+            if (
+                dayIndex >= 0 && dayIndex < days.length &&
+                hourIndex >= 0 && hourIndex < hours.length
+            ) {
+                const key = slotKey(dayIndex, hourIndex);
+                bookedSlots.add(key);
+                bookingIds.set(key, servico.id);
+            }
+        }
+
+        agendaStatus.textContent = "";
+    } catch (error) {
+        agendaStatus.textContent =
+            `Não foi possível carregar os agendamentos: ${error.message}`;
+    }
+
+    updateInterface();
 }
 
 
@@ -166,10 +316,19 @@ function createSchedule() {
 
         const heading = createCell(
             "day-heading",
-            day,
+            "",
             1,
             dayIndex + 2
         );
+
+        const dayLabel = document.createElement("span");
+        dayLabel.textContent = day;
+
+        const dateLabel = document.createElement("span");
+        dateLabel.className = "day-date";
+        dateLabel.textContent = formatDate(dateForDay(dayIndex));
+
+        heading.append(dayLabel, dateLabel);
 
         heading.setAttribute(
             "role",
@@ -239,6 +398,8 @@ function createSchedule() {
             button.dataset.slotKey = key;
 
             button.dataset.day = day;
+            button.dataset.dayIndex = String(dayIndex);
+            button.dataset.hourIndex = String(hourIndex);
 
             button.dataset.start = String(hour.start);
 
@@ -297,6 +458,12 @@ function createSchedule() {
 
 function toggleSlot(key) {
 
+    if (!bookingContext || !authToken) {
+
+        return;
+
+    }
+
     // Impede selecionar horários já confirmados.
 
     if (bookedSlots.has(key)) {
@@ -340,6 +507,7 @@ function updateInterface() {
         const isSelected = selectedSlots.has(key);
 
         const isBooked = bookedSlots.has(key);
+        const isExpired = isPastSlot(button);
 
 
         // Atualiza o estado visual da célula.
@@ -390,14 +558,16 @@ function updateInterface() {
 
         else {
 
-            button.disabled = false;
+            button.disabled = isExpired || !bookingContext || !authToken;
 
             button.textContent = "";
 
 
             const status = isSelected
                 ? "selecionado"
-                : "disponível";
+                : isExpired
+                    ? "horário passado"
+                    : "disponível";
 
 
             button.setAttribute(
@@ -426,7 +596,7 @@ function updateInterface() {
     // CONFIRMAR:
     // Só fica ativo quando existe seleção.
 
-    confirmButton.disabled = !hasSelection;
+    confirmButton.disabled = !hasSelection || !bookingContext || !authToken || isSaving;
 
 
     // CANCELAR:
@@ -434,12 +604,12 @@ function updateInterface() {
     // ou horários já confirmados.
 
     cancelButton.disabled =
-        !hasSelection && !hasBookings;
+        (!hasSelection && !hasBookings) || isSaving;
 
 
     confirmButton.setAttribute(
         "aria-disabled",
-        String(!hasSelection)
+        String(confirmButton.disabled)
     );
 
 
@@ -532,7 +702,7 @@ resultDialogClose.addEventListener("click", () => {
 // 12. CONFIRMAR AGENDAMENTO
 // ==========================================
 
-confirmButton.addEventListener("click", () => {
+confirmButton.addEventListener("click", async () => {
 
     // Não executa nada caso nenhuma célula esteja selecionada.
 
@@ -543,41 +713,96 @@ confirmButton.addEventListener("click", () => {
     }
 
 
-    // Quantidade de horários escolhidos.
+    const selectedKeys = [...selectedSlots];
+    let confirmedCount = 0;
+    let failureMessage = "";
 
-    const confirmedCount = selectedSlots.size;
-
-
-    // Transfere os horários selecionados
-    // para a lista de horários confirmados.
-
-    for (const key of selectedSlots) {
-
-        bookedSlots.add(key);
-
-    }
-
-
-    // Remove a seleção temporária.
-
-    selectedSlots.clear();
-
-
-    // Atualiza a aparência da agenda e dos botões.
-
+    isSaving = true;
+    agendaStatus.textContent = "Enviando agendamento...";
     updateInterface();
 
+    for (const key of selectedKeys) {
+        const button = slotButtons.get(key);
+        const date = dateForDay(Number(button.dataset.dayIndex));
+        date.setHours(Number(button.dataset.start), 0, 0, 0);
 
-    // Mensagem de sucesso.
+        if (date.getTime() <= Date.now()) {
+            failureMessage = "Um dos horários selecionados já passou.";
+            break;
+        }
 
-    const message = confirmedCount === 1
+        try {
+            const local = bookingLocation.value.trim();
 
-        ? "Seu horário foi agendado com sucesso!"
+            if (!local) {
+                throw new Error("Informe o local de atendimento.");
+            }
 
-        : `Seus ${confirmedCount} horários foram agendados com sucesso!`;
+            let agenda = agendaRecords.find(record =>
+                new Date(record.horario).getTime() === date.getTime() &&
+                record.local === local
+            );
 
+            if (!agenda) {
+                try {
+                    agenda = await apiRequest("/agenda", {
+                        method: "POST",
+                        body: {
+                            horario: date.toISOString(),
+                            local
+                        }
+                    });
+                } catch (error) {
+                    if (!/já|outra instância|existe/i.test(error.message)) {
+                        throw error;
+                    }
 
-    showSuccess(message);
+                    agendaRecords = await apiRequest("/agenda");
+                    agenda = agendaRecords.find(record =>
+                        new Date(record.horario).getTime() === date.getTime() &&
+                        record.local === local
+                    );
+
+                    if (!agenda) {
+                        throw error;
+                    }
+                }
+
+                agendaRecords.push(agenda);
+            }
+
+            const servico = await apiRequest("/servico", {
+                method: "POST",
+                body: {
+                    id_prestador: String(bookingContext.serviceId),
+                    id_agenda: Number(agenda.id),
+                    descricao: bookingContext.serviceName || ""
+                }
+            });
+
+            bookedSlots.add(key);
+            bookingIds.set(key, servico.id);
+            selectedSlots.delete(key);
+            confirmedCount += 1;
+        } catch (error) {
+            failureMessage = error.message;
+            break;
+        }
+    }
+
+    isSaving = false;
+    agendaStatus.textContent = failureMessage
+        ? `Não foi possível concluir todos os horários: ${failureMessage}`
+        : "";
+    updateInterface();
+
+    if (confirmedCount > 0) {
+        const message = confirmedCount === 1
+            ? "Seu horário foi agendado com sucesso!"
+            : `Seus ${confirmedCount} horários foram agendados com sucesso!`;
+
+        showSuccess(message);
+    }
 
 });
 
@@ -656,16 +881,24 @@ cancelDialogBack.addEventListener("click", () => {
 // 15. CONFIRMAR CANCELAMENTO
 // ==========================================
 
-function cancelAllBookings() {
-
-    // Remove todos os horários confirmados.
-
-    bookedSlots.clear();
-
-
-    // Também remove qualquer seleção temporária.
+async function cancelAllBookings() {
 
     selectedSlots.clear();
+
+    const failures = [];
+
+    for (const [key, serviceId] of bookingIds.entries()) {
+        try {
+            await apiRequest(`/servico/${encodeURIComponent(serviceId)}`, {
+                method: "DELETE"
+            });
+
+            bookingIds.delete(key);
+            bookedSlots.delete(key);
+        } catch (error) {
+            failures.push(error.message);
+        }
+    }
 
 
     // Atualiza a aparência da agenda.
@@ -677,6 +910,12 @@ function cancelAllBookings() {
 
     cancelDialog.close();
 
+    agendaStatus.textContent = failures.length
+        ? `Alguns agendamentos não foram cancelados: ${failures[0]}`
+        : "Agendamentos cancelados.";
+
+    updateInterface();
+
 }
 
 
@@ -684,9 +923,13 @@ function cancelAllBookings() {
 // 16. BOTÃO CANCELAR DO POP-UP
 // ==========================================
 
-cancelDialogConfirm.addEventListener("click", () => {
+cancelDialogConfirm.addEventListener("click", async () => {
 
-    cancelAllBookings();
+    cancelDialogConfirm.disabled = true;
+
+    await cancelAllBookings();
+
+    cancelDialogConfirm.disabled = false;
 
 });
 
@@ -703,3 +946,4 @@ cancelDialogConfirm.addEventListener("click", () => {
 // Cria a agenda assim que o JavaScript é executado.
 
 createSchedule();
+loadBookings();
