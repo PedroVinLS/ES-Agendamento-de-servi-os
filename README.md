@@ -15,27 +15,98 @@ Criar um sistema que:
 Facilite o agendamento de serviços por clientes
 Permita o gerenciamento de horários por profissionais
 Garanta consistência e integridade dos dados de agenda
-Evite conflitos de horários
+Evite conflitos de horários.
 
-## ⚙️ Funcionalidades Iniciais (MVP)
-Cadastro de clientes e profissionais
-Cadastro de serviços
-Visualização de agenda semanal
-Agendamento de horários
-Cancelamento de agendamentos
+## ⚙️ Funcionalidades Iniciais
+### Cliente	
+Criar uma conta e autenticar-se	
+Pesquisar serviços	
+Consultar informações dos serviço
+Agendar horários disponíveis	
+Consultar seus agendamentos	
+
+### Prestador
+Prestador de serviço
+Criar uma conta e autenticar-se
+Cadastrar serviços
+Consultar seus serviços
+Administrar sua agenda
+Consultar os agendamentos recebidos
 
 ## 🛠️ Tecnologias (proposta inicial)
+Componente	          Tecnologia
+Frontend	            HTML5, CSS e JavaScript
+Backend	              Node.js e Express
+Banco de dados	      MariaDB
+ORM	                  Sequelize
+Autenticação	        JSON Web Token (JWT) e bcrypt
+Containerização	      Docker e Docker Compose
+Testes	              node:test
+Controle de versão	  Git e GitHub
+Qualidade de código	  ESLint e Prettier
+Integração contínua	  GitHub Actions
 
-(Pode ser ajustado conforme evolução do projeto)
+## Execução local
 
-Backend: Node.js
-Frontend: HTML, CSS, JavaScript
-Banco de Dados: MySQL
-Versionamento: Git e GitHub
+### Passo 1 — Preparar as variáveis de ambiente
+Na raiz do projeto: cp .env.example .env
+Depois, editar o .env, substituindo os valores de exemplo pelas configurações necessárias.
+
+### Passo 2 — Iniciar a aplicação
+docker compose up --build -d
+O Compose configura três serviços: banco de dados, API e frontend. A inicialização da API também executa as migrações do banco antes de iniciar o servidor.
+
+### Passo 3 — Acessar o sistema
+Serviço	Endereço local
+Frontend	http://127.0.0.1:5500
+API	http://127.0.0.1:3000
+Verificação de saúde da API	http://127.0.0.1:3000/health
+A página inicial do frontend redireciona para a tela de autenticação.
+
+### Passo 4 — Consultar o funcionamento
+docker compose ps
+Para acompanhar os registros da API:
+docker compose logs -f api
+
+### Passo 5 — Encerrar a execução
+docker compose down
+
+Para instalar as dependências ou executar os comandos de desenvolvimento da API, entre em `src/API/` antes de usar npm. Os comandos e os passos para configurar o banco de testes estão em [docs/TESTES.md](docs/TESTES.md).
 
 ## 🤝 Contribuição
 
-As diretrizes de contribuição estão descritas no arquivo CONTRIBUTING.md.
+As diretrizes de contribuição estão descritas em [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md).
+
+## Documentação e integrantes
+## 📚 Documentação do projeto
+
+| Documento / Artefato | Localização | Descrição | Responsáveis |
+|---|---|---|---|
+| Arquitetura | [`docs/ARQUITETURA.md`](docs/ARQUITETURA.md) | Apresenta a arquitetura do sistema, a divisão de responsabilidades e as decisões arquiteturais. | Equipe ES |
+| Descoberta do problema | [`docs/DESCOBERTA.md`](docs/DESCOBERTA.md) | Registra o problema, as partes interessadas, as personas e as fontes consultadas. | Equipe ES |
+| Requisitos | [`docs/REQUISITOS.md`](docs/REQUISITOS.md) | Reúne os requisitos funcionais, não funcionais, regras de negócio e backlog. | Equipe ES |
+| Projeto | [`docs/PROJETO.md`](docs/PROJETO.md) | Documenta o modelo de domínio, o modelo de dados e as decisões de projeto. | Equipe ES |
+| Processo de desenvolvimento | [`docs/PROCESSO.md`](docs/PROCESSO.md) | Descreve o processo adotado, as iterações e a definição de pronto. | Equipe ES |
+| Iterações | [`docs/ITERACOES.md`](docs/ITERACOES.md) | Registra o planejamento, os resultados e as retrospectivas das iterações. | Equipe ES |
+| Testes | [`docs/TESTES.md`](docs/TESTES.md) | Apresenta a estratégia de testes, os níveis de teste, os comandos e as evidências de execução. | Equipe ES |
+| Contribuição | [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) | Define as convenções de branches, commits e pull requests. | Equipe ES |
+| Prompts utilizados | [`docs/PROMPTS.md`](docs/PROMPTS.md) | Registra os prompts utilizados como apoio durante o desenvolvimento. | Equipe ES |
+| Contrato de operações da API | [`docs/contrato/operacoes.md`](docs/contrato/operacoes.md) | Descreve as operações da API, métodos HTTP, entradas, regras e respostas esperadas. | Equipe ES |
+| Diagramas | [`docs/diagrams/`](docs/diagrams/) | Reúne diagramas de domínio, dados, estados e outros modelos do sistema. | Equipe ES |
+| Apresentações | [`docs/apresentacoes/`](docs/apresentacoes/) | Armazena os materiais de apresentação do projeto. | Equipe ES |
+| Protótipos e wireframes | [`docs/diagrams/`](docs/diagrams/) | Reúne referências visuais e protótipos das interfaces. | Equipe ES |
+
+## 👥 Integrantes
+
+| Integrante | GitHub |
+|---|---|
+| Davi Nicolas de Paula Kolcenti | [@davikolcenti](https://github.com/davikolcenti) |
+| José Augusto Rennan Rodrigues Abreu | [@EIJARRA](https://github.com/EIJARRA) |
+| Kauê César Gonçalves | [@Euaks](https://github.com/Euaks) |
+| Pedro Vinícius Lima Silva | [@PedroVinLS](https://github.com/PedroVinLS) |
+| Pedro Henrique Oliveira Soares | [@Pepe2hd](https://github.com/Pepe2hd) |
+
+A documentação e o desenvolvimento são realizados de forma colaborativa pela equipe. As contribuições são organizadas em branches e integradas ao `main` por meio de pull requests, após revisão de outro integrante, conforme as diretrizes de contribuição do projeto.
 
 ## 📌 Observações
 

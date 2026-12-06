@@ -16,7 +16,8 @@ app.use(cors({
     origin: [
         'http://127.0.0.1:5500',
         'http://127.0.0.1:5501',
-        "https://studious-space-umbrella-r7g44j57475fpv75-5501.app.github.dev"
+        "https://studious-space-umbrella-r7g44j57475fpv75-5501.app.github.dev",
+        "https://es-agendamento-de-servi-os-n88u.onrender.com"
     ],
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     credentials: true
@@ -43,7 +44,7 @@ app.get('/health', async (req, res) => {
             banco: 'conectado'
         });
     } catch (error) {
-        console.error('Erro ao acessar o MySQL:', error.message);
+        console.error('Erro ao acessar database:', error.message);
 
         res.status(503).json({
             api: 'online',

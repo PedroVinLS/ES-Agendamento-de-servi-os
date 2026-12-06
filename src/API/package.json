@@ -5,11 +5,11 @@
   "main": "server.js",
   "scripts": {
     "test": "node --test",
-    "start": "node server.js",
+    "start": "node setup-db.js && node server.js",
     "dev": "nodemon server.js",
-    "lint": "eslint .",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
+    "lint": "cd ../.. && eslint --config src/API/eslint.config.js src/API src/frontend/js",
+    "format": "prettier --config .prettierrc.json --ignore-path .prettierignore --write ../..",
+    "format:check": "prettier --config .prettierrc.json --ignore-path .prettierignore --check ../..",
     "test:integration": "ENV_FILE=.env.test node --test tests/database.integration.test.js"
   },
   "keywords": [],
@@ -22,6 +22,7 @@
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
     "mysql2": "^3.24.6",
+    "pg": "^8.23.1",
     "sequelize": "^6.37.8"
   },
   "devDependencies": {

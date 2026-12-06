@@ -1,0 +1,8 @@
+.git
+node_modules
+.env
+.env.*
+!.env.example
+src/API/.env
+src/API/.env.*
+!src/API/.env.example

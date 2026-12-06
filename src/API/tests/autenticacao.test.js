@@ -6,7 +6,10 @@ const assert = require('node:assert/strict');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
-require('dotenv').config();
+require('dotenv').config({
+    path: process.env.ENV_FILE || '.env',
+    override: true
+});
 
 const { Usuario } = require('../models');
 const { login } = require('../controllers/autenticacaoController');

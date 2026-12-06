@@ -15,13 +15,13 @@ async function iniciarServidor() {
     try {
         await sequelize.authenticate();
 
-        console.log('Conexão com MySQL estabelecida!');
+        console.log('Conexão com database estabelecida!');
 
         app.listen(PORT, () => {
-            console.log(`API rodando em http://localhost:${PORT}`);
+            console.log(`API rodando.`);
         });
     } catch (error) {
-        console.error('Não foi possível conectar ao MySQL.');
+        console.error('Não foi possível conectar ao database.');
         console.error(error.message);
 
         process.exit(1);

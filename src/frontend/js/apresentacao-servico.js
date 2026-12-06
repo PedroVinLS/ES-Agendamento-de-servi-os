@@ -10,7 +10,7 @@ const ACTIVE_ROLE_KEY = "app:activeRole";
 const AGENDA_CONTEXT_KEY = "app:agendaContext";
 
 const API_BASE_URL =
-    "http://127.0.0.1:3000";
+    "https://es-agendamento-de-servi-os.onrender.com";
 
 
 // ==========================================
