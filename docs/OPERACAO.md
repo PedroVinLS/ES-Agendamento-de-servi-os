@@ -4,12 +4,12 @@ Este documento orienta a pessoa responsável por configurar, implantar e manter 
 
 O ServiceOne é uma aplicação web que permite a clientes buscar e agendar serviços e a prestadores cadastrar serviços e administrar sua agenda. Sua arquitetura separa a interface, a API REST e o banco de dados relacional, conforme [ARQUITETURA.md](ARQUITETURA.md).
 
-| Componente | Ambiente local | Ambiente público (produção acadêmica) |
-| --- | --- | --- |
-| Frontend (HTML, CSS e JavaScript) | Nginx em Docker: `http://127.0.0.1:5500` | [Frontend no Render](https://es-agendamento-de-servi-os-n88u.onrender.com) |
-| Backend (Node.js, Express e Sequelize) | Docker: `http://127.0.0.1:3000` | [API no Render](https://es-agendamento-de-servi-os.onrender.com) |
-| Banco de dados | MySQL 8.4; serviço `mysql`; porta interna 3306 e porta local 3307 | Banco relacional acessado pela API. Provedor, instância e dialeto efetivamente implantados não constam da documentação recebida. |
-| Imagem da API | Construída por `infra/Dockerfile` | Publicada no GitHub Container Registry (GHCR) por GitHub Actions. |
+| Componente                             | Ambiente local                                                    | Ambiente público (produção acadêmica)                                                                                            |
+| -------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Frontend (HTML, CSS e JavaScript)      | Nginx em Docker: `http://127.0.0.1:5500`                          | [Frontend no Render](https://es-agendamento-de-servi-os-n88u.onrender.com)                                                       |
+| Backend (Node.js, Express e Sequelize) | Docker: `http://127.0.0.1:3000`                                   | [API no Render](https://es-agendamento-de-servi-os.onrender.com)                                                                 |
+| Banco de dados                         | MySQL 8.4; serviço `mysql`; porta interna 3306 e porta local 3307 | Banco relacional acessado pela API. Provedor, instância e dialeto efetivamente implantados não constam da documentação recebida. |
+| Imagem da API                          | Construída por `infra/Dockerfile`                                 | Publicada no GitHub Container Registry (GHCR) por GitHub Actions.                                                                |
 
 O Render é a plataforma de hospedagem indicada pelo README, em um modelo de plataforma como serviço (PaaS). Cabe à equipe controlar versões, configuração, segredos, migrações, verificações e recuperação dos dados. Os endereços acima são os registrados no projeto; sua disponibilidade atual e a configuração interna da conta não foram verificadas nesta revisão.
 
@@ -23,21 +23,21 @@ Não há ambiente de homologação separado documentado. O ambiente local e o ba
 
 O modelo de configuração está em [`.env.example`](../.env.example). Em desenvolvimento, o arquivo efetivo é `src/API/.env`; em produção, os valores devem ser definidos na configuração do provedor. O arquivo `.env`, as credenciais e os tokens não devem ser versionados.
 
-| Variável | Finalidade | Referência local / observação |
-| --- | --- | --- |
-| `DB_NAME` | Nome do banco | `sistema_servicos` |
-| `DB_USER` | Usuário do banco | Usuário dedicado, diferente de `root` no Compose. |
-| `DB_PASS_DEV` | Senha usada pela conexão da API e pelas migrações de desenvolvimento | Segredo local; o código de conexão da API também usa esta variável em produção. |
-| `DB_HOST_DEV` | Host usado pela conexão da API e pelas migrações de desenvolvimento | `mysql` dentro do Compose; `127.0.0.1` para API executada no host. |
-| `DB_PASS` | Senha usada pelo Sequelize CLI no ambiente `production` | Segredo; deve corresponder ao banco destinado à execução. |
-| `DB_HOST` | Host usado pelo Sequelize CLI no ambiente `production` | Deve apontar para o mesmo banco utilizado pela API. |
-| `DB_PORT` | Porta do banco | 3306 dentro do Compose; 3307 no host para o MySQL do Compose. |
-| `DB_DIALECT` | Dialeto do Sequelize | `mysql` no Compose; em produção, informar explicitamente o dialeto do banco efetivo. |
-| `MYSQL_ROOT_PASSWORD` | Senha administrativa para inicialização do MySQL no Docker | Segredo distinto da senha do usuário da aplicação. |
-| `PORT` | Porta de escuta da API | 3000 por padrão; no Render, respeitar a configuração do serviço. |
-| `JWT_SECRET` | Chave de assinatura e verificação dos tokens JWT | Segredo forte, com pelo menos 32 caracteres. |
-| `ENV_FILE` | Caminho alternativo do arquivo lido por `dotenv` | Opcional; padrão `.env`; nos testes, `.env.test`. |
-| `NODE_ENV` | Ambiente de execução e seleção padrão da configuração do Sequelize CLI | O Dockerfile define `production`; verificar a coerência das configurações. |
+| Variável              | Finalidade                                                             | Referência local / observação                                                        |
+| --------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| `DB_NAME`             | Nome do banco                                                          | `sistema_servicos`                                                                   |
+| `DB_USER`             | Usuário do banco                                                       | Usuário dedicado, diferente de `root` no Compose.                                    |
+| `DB_PASS_DEV`         | Senha usada pela conexão da API e pelas migrações de desenvolvimento   | Segredo local; o código de conexão da API também usa esta variável em produção.      |
+| `DB_HOST_DEV`         | Host usado pela conexão da API e pelas migrações de desenvolvimento    | `mysql` dentro do Compose; `127.0.0.1` para API executada no host.                   |
+| `DB_PASS`             | Senha usada pelo Sequelize CLI no ambiente `production`                | Segredo; deve corresponder ao banco destinado à execução.                            |
+| `DB_HOST`             | Host usado pelo Sequelize CLI no ambiente `production`                 | Deve apontar para o mesmo banco utilizado pela API.                                  |
+| `DB_PORT`             | Porta do banco                                                         | 3306 dentro do Compose; 3307 no host para o MySQL do Compose.                        |
+| `DB_DIALECT`          | Dialeto do Sequelize                                                   | `mysql` no Compose; em produção, informar explicitamente o dialeto do banco efetivo. |
+| `MYSQL_ROOT_PASSWORD` | Senha administrativa para inicialização do MySQL no Docker             | Segredo distinto da senha do usuário da aplicação.                                   |
+| `PORT`                | Porta de escuta da API                                                 | 3000 por padrão; no Render, respeitar a configuração do serviço.                     |
+| `JWT_SECRET`          | Chave de assinatura e verificação dos tokens JWT                       | Segredo forte, com pelo menos 32 caracteres.                                         |
+| `ENV_FILE`            | Caminho alternativo do arquivo lido por `dotenv`                       | Opcional; padrão `.env`; nos testes, `.env.test`.                                    |
+| `NODE_ENV`            | Ambiente de execução e seleção padrão da configuração do Sequelize CLI | O Dockerfile define `production`; verificar a coerência das configurações.           |
 
 **Atenção à implementação atual:** `src/API/config/database.js` utiliza `DB_HOST_DEV` e `DB_PASS_DEV` independentemente de `NODE_ENV`, enquanto `src/API/config/config.js` utiliza `DB_HOST` e `DB_PASS` para o ambiente `production` do Sequelize CLI. Portanto, até que o código seja unificado, a API e o CLI devem receber configurações coerentes para o mesmo banco em cada ambiente. Não se deve presumir que apenas configurar as variáveis sem o sufixo `_DEV` seja suficiente em produção.
 
@@ -82,10 +82,10 @@ O comando `down` preserva o volume por padrão. Não utilize `down -v` durante a
 
 Os workflows existentes estão em `.github/workflows/`:
 
-| Workflow | Responsabilidade |
-| --- | --- |
-| `verificacao.yml` | Executa a suíte automatizada da API, em Node.js 26, com MariaDB e banco de teste separado. |
-| `qualidade.yml` | Verifica formatação (Prettier) e estilo (ESLint). |
+| Workflow                      | Responsabilidade                                                                                                                 |
+| ----------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| `verificacao.yml`             | Executa a suíte automatizada da API, em Node.js 26, com MariaDB e banco de teste separado.                                       |
+| `qualidade.yml`               | Verifica formatação (Prettier) e estilo (ESLint).                                                                                |
 | `cd.yml` (`entrega-continua`) | Após sucesso de `verificacao` originado por push na `main`, constrói a imagem da API usando o commit aprovado e publica no GHCR. |
 
 A imagem da API é publicada como `ghcr.io/pedrovinls/es-agendamento-de-servi-os:latest` e `ghcr.io/pedrovinls/es-agendamento-de-servi-os:sha-<SHA-do-commit>`. O Dockerfile utiliza `node:20-alpine`; a versão de Node.js do pipeline difere da usada na imagem, de modo que a imagem também deve ser conferida antes da implantação.
@@ -121,10 +121,10 @@ curl -i https://es-agendamento-de-servi-os.onrender.com/health
 
 No PowerShell, pode-se usar `curl.exe` para obter o mesmo comportamento.
 
-| Condição | HTTP | Corpo da resposta |
-| --- | --- | --- |
-| API e banco disponíveis | 200 | `{"api":"online","banco":"conectado"}` |
-| API responde, mas o banco está indisponível | 503 | `{"api":"online","banco":"indisponivel"}` |
+| Condição                                    | HTTP | Corpo da resposta                         |
+| ------------------------------------------- | ---- | ----------------------------------------- |
+| API e banco disponíveis                     | 200  | `{"api":"online","banco":"conectado"}`    |
+| API responde, mas o banco está indisponível | 503  | `{"api":"online","banco":"indisponivel"}` |
 
 Se a API não conseguir conectar ao banco durante a inicialização, `server.js` encerra o processo; nesse caso, a rota poderá nem responder. Já `GET /` retorna `{"mensagem":"API funcionando"}`, mas não verifica a conexão com o banco.
 
@@ -134,14 +134,14 @@ Se a API não conseguir conectar ao banco durante a inicialização, `server.js`
 
 Utilizar contas sintéticas autorizadas, preferencialmente em ambiente isolado. Em produção, combinar o uso e a remoção dos registros de teste com a equipe. Não utilizar dados pessoais reais como massa de teste.
 
-| Passo | Ação | Resultado esperado |
-| --- | --- | --- |
-| 1 | Abrir o frontend e acessar a tela de autenticação. | Interface carregada, sem erro de comunicação com a API. |
-| 2 | Entrar com uma conta de prestador de teste. | Login concluído e tela correspondente ao papel disponível. |
-| 3 | Criar ou consultar um serviço de teste. | Serviço apresentado e dados consultáveis após recarregar a página. |
-| 4 | Entrar como cliente de teste, localizar o serviço e selecionar um horário. | Serviço localizado e agenda exibida. |
-| 5 | Confirmar o agendamento e consultar novamente a agenda. | Registro persistido e horário apresentado como ocupado. |
-| 6 | Tentar agendar um horário conflitante em cenário controlado. | Conflito recusado; a API de serviços prevê HTTP 409 para conflitos de agendamento. Nenhum agendamento conflitante deve ser criado. |
+| Passo | Ação                                                                       | Resultado esperado                                                                                                                 |
+| ----- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| 1     | Abrir o frontend e acessar a tela de autenticação.                         | Interface carregada, sem erro de comunicação com a API.                                                                            |
+| 2     | Entrar com uma conta de prestador de teste.                                | Login concluído e tela correspondente ao papel disponível.                                                                         |
+| 3     | Criar ou consultar um serviço de teste.                                    | Serviço apresentado e dados consultáveis após recarregar a página.                                                                 |
+| 4     | Entrar como cliente de teste, localizar o serviço e selecionar um horário. | Serviço localizado e agenda exibida.                                                                                               |
+| 5     | Confirmar o agendamento e consultar novamente a agenda.                    | Registro persistido e horário apresentado como ocupado.                                                                            |
+| 6     | Tentar agendar um horário conflitante em cenário controlado.               | Conflito recusado; a API de serviços prevê HTTP 409 para conflitos de agendamento. Nenhum agendamento conflitante deve ser criado. |
 
 Registrar resultado real, data, executor, ambiente, SHA e evidências. Os casos TM-01, TM-02 e TM-05 em [TESTES.md](TESTES.md) dão suporte a esse roteiro. Eles estão documentados como ainda não executados naquela revisão; esta tabela não comprova sua aprovação em produção.
 
@@ -163,14 +163,14 @@ O backend registra eventos por meio de `console.log` e `console.error`. Esses re
 
 Exemplos de mensagens efetivamente presentes no código, não de ocorrências observadas em produção:
 
-| Mensagem | Interpretação |
-| --- | --- |
-| `Conexão com database estabelecida!` | O servidor conseguiu autenticar a conexão com o banco na inicialização. |
-| `API rodando.` | O processo iniciou a escuta HTTP. |
-| `Não foi possível conectar ao database.` | Falha de conexão durante a inicialização; o processo é encerrado. |
-| `Erro ao acessar database:` | A verificação de saúde falhou ao consultar o banco. |
+| Mensagem                                   | Interpretação                                                             |
+| ------------------------------------------ | ------------------------------------------------------------------------- |
+| `Conexão com database estabelecida!`       | O servidor conseguiu autenticar a conexão com o banco na inicialização.   |
+| `API rodando.`                             | O processo iniciou a escuta HTTP.                                         |
+| `Não foi possível conectar ao database.`   | Falha de conexão durante a inicialização; o processo é encerrado.         |
+| `Erro ao acessar database:`                | A verificação de saúde falhou ao consultar o banco.                       |
 | `JWT_SECRET não configurada corretamente.` | A chave de autenticação está ausente ou não atende ao comprimento mínimo. |
-| `Erro ao criar serviço:` | Falha durante uma operação de criação de serviço. |
+| `Erro ao criar serviço:`                   | Falha durante uma operação de criação de serviço.                         |
 
 Em caso de falha local:
 
@@ -180,15 +180,15 @@ docker compose --env-file src/API/.env -f infra/compose.yaml logs --tail=100 api
 docker compose --env-file src/API/.env -f infra/compose.yaml logs --tail=100 mysql
 ```
 
-| Sintoma | Procedimento de diagnóstico |
-| --- | --- |
-| API indisponível ou `/health` retorna 503 | Conferir estado e logs do banco, host, porta, dialeto, usuário, senha, permissões e migrações. |
-| Erro ao iniciar o MySQL local | Conferir `MYSQL_ROOT_PASSWORD`, `DB_USER` e `DB_PASS_DEV`. O usuário da aplicação não pode ser `root` na configuração atual do Compose. |
-| Frontend abre, mas não carrega dados | Conferir a constante `API_BASE_URL`, a origem CORS, a aba de rede do navegador e a resposta da API. |
-| Login retorna erro de configuração | Conferir se `JWT_SECRET` está definida e possui pelo menos 32 caracteres. |
-| Token rejeitado após algum tempo | O JWT expira em uma hora; realizar novo login. |
-| Conflito de horário (409) | Consultar novamente a agenda e escolher outro horário; não tratar o conflito esperado como indisponibilidade geral. |
-| Workflow de verificação ou qualidade falha | Consultar o log do job, corrigir em branch e submeter nova revisão; não implantar o commit reprovado. |
+| Sintoma                                    | Procedimento de diagnóstico                                                                                                             |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| API indisponível ou `/health` retorna 503  | Conferir estado e logs do banco, host, porta, dialeto, usuário, senha, permissões e migrações.                                          |
+| Erro ao iniciar o MySQL local              | Conferir `MYSQL_ROOT_PASSWORD`, `DB_USER` e `DB_PASS_DEV`. O usuário da aplicação não pode ser `root` na configuração atual do Compose. |
+| Frontend abre, mas não carrega dados       | Conferir a constante `API_BASE_URL`, a origem CORS, a aba de rede do navegador e a resposta da API.                                     |
+| Login retorna erro de configuração         | Conferir se `JWT_SECRET` está definida e possui pelo menos 32 caracteres.                                                               |
+| Token rejeitado após algum tempo           | O JWT expira em uma hora; realizar novo login.                                                                                          |
+| Conflito de horário (409)                  | Consultar novamente a agenda e escolher outro horário; não tratar o conflito esperado como indisponibilidade geral.                     |
+| Workflow de verificação ou qualidade falha | Consultar o log do job, corrigir em branch e submeter nova revisão; não implantar o commit reprovado.                                   |
 
 Não registrar senhas, JWTs, CPF, CNPJ, contatos ou corpos completos de requisições em tickets ou logs compartilhados. O código atual registra mensagens de exceções e informações sobre presença e comprimento da chave JWT; revisar e sanitizar esses registros antes de compartilhá-los. Não há infraestrutura de logs estruturados, trilha completa de eventos de sucesso ou política de retenção documentada.
 
@@ -232,5 +232,3 @@ docker compose --env-file src/API/.env -f infra/compose.yaml exec -T mysql \
 ```
 
 Se o banco de destino já existir, use outro nome para não sobrescrever dados. Confira tabelas, contagens, integridade e, utilizando uma instância isolada da API com credenciais próprias para o banco restaurado, os fluxos principais.
-
-

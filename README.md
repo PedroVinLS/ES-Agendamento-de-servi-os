@@ -47,18 +47,18 @@ Criar um sistema que:
 
 ## 🛠️ Tecnologias Utilizadas
 
-| Componente | Tecnologia |
-|---|---|
-| Frontend | HTML5, CSS e JavaScript |
-| Backend | Node.js e Express |
-| Banco de dados | MySQL 8.4 |
-| ORM | Sequelize |
-| Autenticação | JSON Web Token (JWT) e bcryptjs |
-| Containerização | Docker e Docker Compose |
-| Testes | node:test |
-| Controle de versão | Git e GitHub |
-| Qualidade de código | ESLint e Prettier |
-| Integração contínua | GitHub Actions |
+| Componente          | Tecnologia                      |
+| ------------------- | ------------------------------- |
+| Frontend            | HTML5, CSS e JavaScript         |
+| Backend             | Node.js e Express               |
+| Banco de dados      | MySQL 8.4                       |
+| ORM                 | Sequelize                       |
+| Autenticação        | JSON Web Token (JWT) e bcryptjs |
+| Containerização     | Docker e Docker Compose         |
+| Testes              | node:test                       |
+| Controle de versão  | Git e GitHub                    |
+| Qualidade de código | ESLint e Prettier               |
+| Integração contínua | GitHub Actions                  |
 
 ## 🚀 Execução Local
 
@@ -92,10 +92,10 @@ A inicialização da API também executa as migrações do banco de dados antes 
 
 ### Passo 3 — Acessar o sistema
 
-| Serviço | Endereço local |
-|---|---|
-| Frontend | [http://127.0.0.1:5500](http://127.0.0.1:5500) |
-| API | [http://127.0.0.1:3000](http://127.0.0.1:3000) |
+| Serviço                     | Endereço local                                               |
+| --------------------------- | ------------------------------------------------------------ |
+| Frontend                    | [http://127.0.0.1:5500](http://127.0.0.1:5500)               |
+| API                         | [http://127.0.0.1:3000](http://127.0.0.1:3000)               |
 | Verificação de saúde da API | [http://127.0.0.1:3000/health](http://127.0.0.1:3000/health) |
 
 A página inicial do frontend redireciona para a tela de autenticação.
@@ -134,23 +134,23 @@ As contribuições são organizadas em branches e integradas à branch main por 
 
 ## 📚 Documentação do Projeto
 
-| Documento / Artefato         | Localização                  | Descrição                                                                                         | Responsáveis |
-| ---------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------- | ------------ |
-| Arquitetura                  | `docs/ARQUITETURA.md`        | Apresenta a arquitetura do sistema, a divisão de responsabilidades e as decisões arquiteturais.  | Equipe ES    |
-| Descoberta do problema       | `docs/DESCOBERTA.md`         | Registra o problema, as partes interessadas, as personas e as fontes consultadas.                 | Equipe ES    |
-| Requisitos                   | `docs/REQUISITOS.md`         | Reúne os requisitos funcionais, não funcionais, regras de negócio e backlog.                      | Equipe ES    |
-| Projeto                      | `docs/PROJETO.md`            | Documenta o modelo de domínio, o modelo de dados e as decisões de projeto.                        | Equipe ES    |
-| Processo de desenvolvimento  | `docs/PROCESSO.md`           | Descreve o processo adotado, as iterações e a definição de pronto.                                | Equipe ES    |
-| Iterações                    | `docs/ITERACOES.md`          | Registra o planejamento, os resultados e as retrospectivas das iterações.                        | Equipe ES    |
-| Testes                       | `docs/TESTES.md`             | Apresenta a estratégia de testes, os níveis de teste, os comandos e as evidências de execução.   | Equipe ES    |
-| Operação do sistema          | `docs/OPERACAO.md`           | Documenta os procedimentos de configuração, implantação, execução e manutenção da aplicação.    | Equipe ES    |
-| Contribuição                 | `docs/CONTRIBUTING.md`       | Define as convenções de branches, commits e pull requests.                                        | Equipe ES    |
-| Prompts utilizados           | `docs/PROMPTS.md`            | Registra os prompts utilizados como apoio durante o desenvolvimento.                             | Equipe ES    |
-| Contrato de operações da API | `docs/contrato/operacoes.md` | Descreve as operações da API, métodos HTTP, entradas, regras e respostas esperadas.               | Equipe ES    |
-| Diagramas                    | `docs/diagrams/`             | Reúne diagramas de domínio, dados, estados e outros modelos do sistema.                           | Equipe ES    |
-| Apresentações                | `docs/apresentacoes/`        | Armazena os materiais de apresentação do projeto.                                                | Equipe ES    |
-| Wireframe                    | `docs/diagrams/Wireframe/Wireframe.png` | Apresenta a estrutura visual inicial das interfaces.                                  | Equipe ES    |
-| Protótipo final              | `docs/diagrams/prototipos-finais/Protótipo_final.png` | Apresenta as referências visuais finais das interfaces. | Equipe ES    |
+| Documento / Artefato         | Localização                                           | Descrição                                                                                       | Responsáveis |
+| ---------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------- | ------------ |
+| Arquitetura                  | `docs/ARQUITETURA.md`                                 | Apresenta a arquitetura do sistema, a divisão de responsabilidades e as decisões arquiteturais. | Equipe ES    |
+| Descoberta do problema       | `docs/DESCOBERTA.md`                                  | Registra o problema, as partes interessadas, as personas e as fontes consultadas.               | Equipe ES    |
+| Requisitos                   | `docs/REQUISITOS.md`                                  | Reúne os requisitos funcionais, não funcionais, regras de negócio e backlog.                    | Equipe ES    |
+| Projeto                      | `docs/PROJETO.md`                                     | Documenta o modelo de domínio, o modelo de dados e as decisões de projeto.                      | Equipe ES    |
+| Processo de desenvolvimento  | `docs/PROCESSO.md`                                    | Descreve o processo adotado, as iterações e a definição de pronto.                              | Equipe ES    |
+| Iterações                    | `docs/ITERACOES.md`                                   | Registra o planejamento, os resultados e as retrospectivas das iterações.                       | Equipe ES    |
+| Testes                       | `docs/TESTES.md`                                      | Apresenta a estratégia de testes, os níveis de teste, os comandos e as evidências de execução.  | Equipe ES    |
+| Operação do sistema          | `docs/OPERACAO.md`                                    | Documenta os procedimentos de configuração, implantação, execução e manutenção da aplicação.    | Equipe ES    |
+| Contribuição                 | `docs/CONTRIBUTING.md`                                | Define as convenções de branches, commits e pull requests.                                      | Equipe ES    |
+| Prompts utilizados           | `docs/PROMPTS.md`                                     | Registra os prompts utilizados como apoio durante o desenvolvimento.                            | Equipe ES    |
+| Contrato de operações da API | `docs/contrato/operacoes.md`                          | Descreve as operações da API, métodos HTTP, entradas, regras e respostas esperadas.             | Equipe ES    |
+| Diagramas                    | `docs/diagrams/`                                      | Reúne diagramas de domínio, dados, estados e outros modelos do sistema.                         | Equipe ES    |
+| Apresentações                | `docs/apresentacoes/`                                 | Armazena os materiais de apresentação do projeto.                                               | Equipe ES    |
+| Wireframe                    | `docs/diagrams/Wireframe/Wireframe.png`               | Apresenta a estrutura visual inicial das interfaces.                                            | Equipe ES    |
+| Protótipo final              | `docs/diagrams/prototipos-finais/Protótipo_final.png` | Apresenta as referências visuais finais das interfaces.                                         | Equipe ES    |
 
 ## 👥 Integrantes
 
