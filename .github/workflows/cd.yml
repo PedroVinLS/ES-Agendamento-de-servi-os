@@ -52,3 +52,16 @@ jobs:
                   tags: |
                       ${{ steps.imagem.outputs.name }}:latest
                       ${{ steps.imagem.outputs.name }}:sha-${{ github.event.workflow_run.head_sha }}
+
+            - name: Exibir link do site no resumo
+              run: |
+                  SITE_PROTOCOL="https"
+                  SITE_HOST="es-agendamento-de-servi-os-n88u.onrender.com"
+                  SITE_URL="${SITE_PROTOCOL}://${SITE_HOST}"
+                  echo "## 🌐 Acesso ao sistema" >> "$GITHUB_STEP_SUMMARY"
+                  echo "" >> "$GITHUB_STEP_SUMMARY"
+                  echo "$SITE_URL" >> "$GITHUB_STEP_SUMMARY"
+                  echo "" >> "$GITHUB_STEP_SUMMARY"
+                  echo "Imagem Docker publicada no GHCR com sucesso." >> "$GITHUB_STEP_SUMMARY"
+                  echo "" >> "$GITHUB_STEP_SUMMARY"
+                  echo "O deploy no Render é gerenciado separadamente." >> "$GITHUB_STEP_SUMMARY"
